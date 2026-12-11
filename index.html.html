@@ -1,0 +1,1058 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Season Golf Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Direction: deep fairway-green hero over a quiet page, electric emerald for actions, gold reserved for leaders and birdies. */
+:root{
+  --bg:#eaf1ec; --card:#ffffff; --raised:#f4f8f5; --ink:#0b1d15; --muted:#566b60; --line:#d3e0d8; --head:#e2eee7;
+  --accent:#0a7d51; --accent-ink:#ffffff; --accent-hi:#12b873; --gold:#b98512; --gold-bg:#fbf0d2;
+  --under:#b98512; --bog:#b4571a; --dbl:#c42f26;
+  --warn-bg:#fff1cf; --warn-ink:#6a4b00;
+  --hero-a:#05261a; --hero-b:#0b4d34; --hero-ink:#f1faf5; --hero-mut:#9fc7b3;
+  --shadow:0 1px 2px rgba(8,30,20,.06),0 8px 24px -12px rgba(8,30,20,.18);
+  --display:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --text:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#060f0b; --card:#0e1d16; --raised:#14281f; --ink:#e9f5ee; --muted:#86a496; --line:#1d372b; --head:#13261d;
+    --accent:#2fe59b; --accent-ink:#03160d; --accent-hi:#6cf5bd; --gold:#f3c552; --gold-bg:#2c2510;
+    --under:#f3c552; --bog:#f29a55; --dbl:#ff7066;
+    --warn-bg:#33290d; --warn-ink:#f4de8f;
+    --hero-a:#04150f; --hero-b:#0a3a28; --shadow:0 0 0 1px rgba(47,229,155,.05),0 14px 30px -16px rgba(0,0,0,.7);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#060f0b; --card:#0e1d16; --raised:#14281f; --ink:#e9f5ee; --muted:#86a496; --line:#1d372b; --head:#13261d;
+  --accent:#2fe59b; --accent-ink:#03160d; --accent-hi:#6cf5bd; --gold:#f3c552; --gold-bg:#2c2510;
+  --under:#f3c552; --bog:#f29a55; --dbl:#ff7066;
+  --warn-bg:#33290d; --warn-ink:#f4de8f;
+  --hero-a:#04150f; --hero-b:#0a3a28; --shadow:0 0 0 1px rgba(47,229,155,.05),0 14px 30px -16px rgba(0,0,0,.7);
+  color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--text);padding:12px 14px 110px;max-width:1100px;margin-inline:auto;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.big,.num{font-family:var(--display)}
+h1{font-size:26px;line-height:1.1;margin:0;letter-spacing:-.02em;font-weight:700;text-wrap:balance}
+h2{font-size:18px;margin:0 0 12px;letter-spacing:-.01em;font-weight:700;text-wrap:balance}
+h3{font-size:11px;margin:16px 0 8px;color:var(--muted);text-transform:uppercase;letter-spacing:.09em;font-weight:700}
+.sub{color:var(--hero-mut);margin:6px 0 0;font-size:13px}
+/* hero */
+.hero{position:relative;overflow:hidden;border-radius:22px;padding:20px 20px 18px;margin:0 0 14px;color:var(--hero-ink);
+  background:radial-gradient(120% 140% at 100% 0%,rgba(47,229,155,.22),transparent 55%),linear-gradient(135deg,var(--hero-a),var(--hero-b));
+  box-shadow:var(--shadow)}
+.hero::after{content:"";position:absolute;left:20px;right:20px;bottom:0;height:2px;background:linear-gradient(90deg,var(--gold),transparent 70%);opacity:.9}
+.brand{display:flex;align-items:center;gap:14px}
+.mark{flex:0 0 auto;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
+.mark svg{width:26px;height:26px}
+#savestat{display:inline-block;margin-left:4px;padding:1px 9px;border-radius:999px;background:rgba(255,255,255,.1);color:var(--hero-ink);font-size:12px}
+/* navigation: bottom bar on phones, sticky pill bar on wide screens */
+nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;gap:2px;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));
+  background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+nav button{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px 6px;border:0;background:transparent;color:var(--muted);border-radius:12px;font:600 11px/1.1 var(--text);cursor:pointer;transition:color .15s,background .15s}
+nav button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--accent);background:var(--head)}
+nav button:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent-hi);outline-offset:2px}
+@media(min-width:760px){
+  body{padding-bottom:40px}
+  nav{position:sticky;top:calc(8px + env(safe-area-inset-top,0px));left:auto;right:auto;bottom:auto;margin:0 0 14px;padding:6px;gap:4px;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+  nav button{flex-direction:row;justify-content:center;gap:8px;font-size:14px;padding:10px 12px}
+  nav button svg{width:18px;height:18px}
+  nav button.on{background:var(--accent);color:var(--accent-ink)}
+}
+/* surfaces */
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:var(--shadow)}
+.scroll{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:9px 8px;text-align:center;white-space:nowrap;border-bottom:1px solid var(--line)}
+tbody tr:last-child td{border-bottom:0}
+th{background:var(--head);font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+thead th:first-child{border-top-left-radius:10px}thead th:last-child{border-top-right-radius:10px}
+td.l,th.l{text-align:left}
+.sticky{position:sticky;left:0;background:var(--card);z-index:1;text-align:left;font-weight:600;min-width:92px}
+th.sticky{background:var(--head)}
+.grid input{width:38px;padding:5px 2px;text-align:center;border:1px solid var(--line);border-radius:8px;background:var(--raised);color:inherit;font:inherit}
+.grid input.s{width:42px;font-weight:700}
+.grid input.m{width:34px;font-size:12px;color:var(--muted)}
+.grid input.h{width:44px}
+.grid td.tot{font-weight:700;background:var(--head);font-family:var(--display)}
+.under{border-color:var(--under)!important;box-shadow:0 0 0 1px var(--under) inset;border-radius:50%!important}
+.bog{color:var(--bog)}
+.dbl{color:var(--dbl);border-color:var(--dbl)!important}
+input[type=text],input[type=number],input[type=date],select{padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--raised);color:var(--ink);font:inherit;max-width:100%;min-height:42px}
+input:focus,select:focus{border-color:var(--accent-hi);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent-hi) 28%,transparent);outline:0}
+button.b{min-height:42px;padding:9px 18px;border:0;border-radius:12px;background:linear-gradient(180deg,var(--accent-hi),var(--accent));color:var(--accent-ink);font:700 14px/1 var(--text);cursor:pointer;box-shadow:0 6px 16px -8px var(--accent);transition:transform .1s,filter .15s}
+button.b:hover{filter:brightness(1.06)}button.b:active{transform:translateY(1px)}
+button.b.alt{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+button.b.alt:hover{border-color:var(--accent);color:var(--accent)}
+button.b.danger{background:var(--dbl);color:#fff;box-shadow:none}
+button:disabled,input:disabled{opacity:.55;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
+.row label{font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center;font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;cursor:pointer;user-select:none;background:var(--raised)}
+.chip.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.rlist{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 8px;margin-bottom:10px}
+.rcard{flex:0 0 auto;border:1px solid var(--line);border-radius:14px;padding:10px 14px;cursor:pointer;background:var(--card);font-size:13px;line-height:1.35}
+.rcard.on{border-color:var(--accent);background:var(--head);box-shadow:0 0 0 1px var(--accent) inset}
+.banner{background:var(--warn-bg);color:var(--warn-ink);padding:10px 14px;border-radius:14px;margin:0 0 14px;font-size:13px}
+.empty{color:var(--muted);text-align:center;padding:32px 12px}
+.win{color:var(--accent);font-weight:700}
+button.b.alt.sel{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.lv-u{color:var(--under);font-weight:800}.lv-b{color:var(--bog);font-weight:600}.lv-d{color:var(--dbl);font-weight:800}.lv-sc td,.lv-sc th{padding:7px 5px}
+.pill{display:inline-block;border-radius:999px;background:var(--head);padding:2px 10px;font-size:12px;font-weight:600}
+.pill.win{background:var(--gold-bg);color:var(--gold);letter-spacing:.02em;text-transform:uppercase;font-size:10.5px;font-weight:800}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:13px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;z-index:40;box-shadow:var(--shadow)}
+@media(min-width:760px){#toast{bottom:calc(18px + env(safe-area-inset-bottom,0px))}}
+#toast.on{opacity:1}
+.two{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:800px){.two{grid-template-columns:1fr 1fr}}
+.small{font-size:12px;color:var(--muted)}
+td input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent)}
+.src a,a{color:var(--accent)}
+.src li{margin-bottom:8px}
+input[type=number]{-moz-appearance:textfield;appearance:textfield}
+input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+input,select{font-size:16px}
+.grid td,.grid th{padding:6px 4px}
+.grid input.s{width:54px;height:46px;font-size:20px;font-weight:700;padding:0;text-align:center;font-family:var(--display)}
+.grid input.m{width:48px;font-size:16px;padding:6px 2px}
+.grid input.h{width:58px;font-size:16px;padding:6px 2px}
+.grid .nine{border-left:2px solid var(--line)}
+.parrow th{font-size:13px;color:var(--ink);background:var(--head)}
+table.compact{width:auto}
+table.compact th,table.compact td{padding:8px 14px}
+.warn{color:var(--dbl);font-size:12px;margin:6px 0;font-weight:600}
+details.card>summary{cursor:pointer;margin-bottom:10px;list-style-position:inside;font-weight:600}
+.pcard{border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0;background:var(--raised)}
+.stepper{display:flex;align-items:center;justify-content:center;gap:18px;margin:10px 0}
+.stepper button{width:68px;height:56px;font-size:28px;line-height:1;padding:0}
+.big{display:inline-block;min-width:64px;height:64px;line-height:60px;text-align:center;font-size:38px;font-weight:700;border:2px solid transparent;border-radius:16px;font-variant-numeric:tabular-nums}
+.big.under{border-color:var(--under)!important;box-shadow:none;border-radius:50%!important}
+.big.dbl{border-color:var(--dbl)!important}
+.qrow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+button.q{padding:8px 14px;font-size:13px}
+button.q.sel{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.hbar{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+button.hb{width:38px;height:38px;padding:0;border:1px solid var(--line);background:var(--raised);color:var(--ink);border-radius:11px;font:600 13px var(--display);cursor:pointer}
+button.hb.done{background:var(--head);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+button.hb.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);box-shadow:0 6px 14px -8px var(--accent)}
+.evbox{display:flex;flex-direction:column;gap:8px}
+.evbox label,.chk{font-size:13px;color:var(--ink);display:inline-flex;gap:6px;align-items:center;margin-right:8px}
+@media(max-width:480px){.card{padding:14px 12px}th,td{padding:9px 5px}th{letter-spacing:.03em}.lv-sc td,.lv-sc th{padding:7px 4px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="brand"><div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#f3c552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 21V3l10 4.5L7 12"/><circle cx="7" cy="21" r="1.2" fill="#f3c552"/></svg></div><div><h1>Season Golf Tracker</h1>
+<p class="sub">Handicaps, nines, net scores, skins and standings. <span id="savestat"></span></p></div></div></header>
+<div id="banner"></div>
+<nav id="tabs"></nav>
+<main id="view"></main>
+<div id="toast"></div>
+
+<script>
+"use strict";
+// ---------- state ----------
+let db = null, canWrite = true, loaded = {players:false, settings:false, rounds:false};
+let players = [];
+let settings = { points:[5,3,2,1], skinValue:5, skinMode:"net", carry:true };
+let rounds = [];
+let tab = "live", activeRound = null, confirmKey = null, liveId = null, lastSync = null;
+let entryMode = (typeof window!=="undefined" && window.innerWidth && window.innerWidth<700) ? "hole" : "grid", curHole = 0, setupOpen = false;
+let advTimer = null, advFor = -1, gridTimer = null, autoAdv = true, cardOpen = false, booting = true;
+try{ if(localStorage.getItem("golf-autoadv") === "0") autoAdv = false; }catch(e){}
+const dirty = {}, timers = {};
+const DEF_PAR = [4,4,3,5,4,4,3,4,5, 4,4,3,5,4,4,3,4,5];
+const DEF_SI  = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18];
+const GAMES = {
+  rank:   { name:"Points game (Nines / Win-Place-Show)", val:1, note:"3 or 4 players. Points by rank on every hole." },
+  stab:   { name:"Stableford", val:1, note:"Points per hole vs par: bogey 1, par 2, birdie 3, eagle 4." },
+  nassau: { name:"Nassau", val:5, note:"Three bets: front 9, back 9, overall." },
+  scotch: { name:"Six-Point Scotch", val:1, note:"Team game: exactly 4 players, 2 teams of 2." },
+  greenie:{ name:"Greenies", val:2, note:"Par 3s. Closest on the green wins." },
+  birdie: { name:"Birdie bonus", val:1, note:"Every birdie or better pays." },
+  bbb:    { name:"Bingo Bango Bongo", val:1, note:"First on, closest once all on, first in." }
+};
+const SHOWN = ["scotch","nassau","greenie","rank"]; // skins always on; others kept in code but hidden
+// Central Ohio public course library. Third-party listings (see src), not official; verify with the course.
+// full[]: n=name, c=city, k=county, p=pars, s=stroke index, t=[tee, rating, slope, yards, M/W], pub=public|unconfirmed
+const LIB = {"full":[{"id":"airport","n":"Airport Golf Course","c":"Columbus","k":"Franklin","p":[5,4,3,4,4,5,4,3,4,5,4,3,4,4,5,4,3,4],"s":[15,13,11,5,3,1,17,7,9,4,10,14,12,16,2,6,18,8],"t":[["Black",68.7,113,6318,""],["Blue",67.4,110,6026,""],["White",65.4,105,5626,""],["Orange",61.8,98,4817,""]],"src":"https://stymie.golf/golf-courses/ohio/franklin-county/columbus/airport-golf-course-columbus","pub":"public","note":"Source page lists slope inconsistently; verify ratings with the course."},{"id":"champions","n":"Champions Golf Course","c":"Columbus","k":"Franklin","p":[4,3,4,4,3,4,5,4,4,3,4,4,4,4,5,4,3,4],"s":[11,15,5,9,17,1,13,7,3,12,2,18,4,10,16,14,6,8],"t":[["Black",71.6,128,6536,""],["Blue",70.2,125,6222,""],["White",68.6,123,5886,""],["Orange (Long)",66.3,116,5388,""],["Orange",64.9,109,5046,""]],"src":"https://stymie.golf/golf-courses/ohio/franklin-county/columbus/champions-golf-course","pub":"public","note":"Par 70."},{"id":"groveport","n":"Groveport Municipal Golf Course","c":"Groveport","k":"Franklin","p":[4,5,3,5,4,4,4,4,3,4,5,4,3,4,3,4,4,5],"s":[7,5,15,11,9,3,1,17,13,6,4,12,14,16,18,10,8,2],"t":[["Blue",71.5,126,6565,""],["White",70.3,123,6302,""],["Gold",66.6,116,5554,""],["Silver",71.6,122,5435,""]],"src":"https://stymie.golf/golf-courses/ohio/franklin-county/groveport/groveport-municipal-golf-course","pub":"public","note":"Silver rating looks odd on the source page; verify."},{"id":"homestead","n":"Homestead Springs Golf Course","c":"Canal Winchester","k":"Franklin","p":[4,5,4,5,4,3,4,3,4,4,5,4,3,4,4,4,3,5],"s":[4,6,14,8,2,16,12,18,10,9,1,7,17,13,15,5,11,3],"t":[["Blue",70.6,123,6463,""],["White",69.2,120,6164,""],["Gold",65.5,114,5412,""],["Red",67.6,114,4907,""]],"src":"https://stymie.golf/golf-courses/ohio/franklin-county/canal-winchester/homestead-springs-golf-course","pub":"public","note":""},{"id":"pinnacle","n":"Pinnacle Golf Club","c":"Grove City","k":"Franklin","p":[4,5,4,4,3,4,3,4,5,4,3,4,5,4,3,4,4,5],"s":[9,11,3,5,13,17,7,1,15,4,6,8,14,12,10,2,18,16],"t":[["Double Black",76.1,148,7445,""],["Black",73.7,143,6921,""],["Pinnacle",72.4,140,6666,""],["Gold",71.4,138,6409,""],["Wadkins",70.1,135,6133,""],["Green",68.5,130,5801,""],["Green/Silver",67.0,121,5419,""],["Silver",66.7,118,5350,""],["Red",64.1,111,4874,""]],"src":"https://stymie.golf/golf-courses/ohio/franklin-county/grove-city/pinnacle-golf-club","pub":"public","note":"Two Red rows have no gender label on the source."},{"id":"westchester","n":"Westchester Golf Course","c":"Canal Winchester","k":"Franklin","p":[5,3,4,4,5,4,3,4,4,4,5,3,4,5,4,4,3,4],"s":[18,6,10,4,12,2,14,16,8,9,7,11,5,13,17,1,15,3],"t":[["Black",73.8,140,7098,""],["Blue",72.0,134,6715,""],["White",70.1,130,6323,""],["Green",66.5,121,5625,""],["Gold",64.4,116,5163,""],["Orange",60.2,104,3953,""]],"src":"https://stymie.golf/golf-courses/ohio/franklin-county/canal-winchester/westchester-golf-course","pub":"public","note":""},{"id":"dublin","n":"Golf Club of Dublin","c":"Dublin","k":"Franklin","p":[4,3,4,4,5,5,4,3,4,5,4,4,5,3,4,4,3,4],"s":[7,15,9,5,13,17,3,11,1,8,2,18,6,14,4,16,10,12],"t":[["Back",73.5,131,7021,""],["Original",70.3,130,6363,""],["White",68.5,127,5975,""],["Red",63.2,102,4969,""]],"src":"https://stymie.golf/golf-courses/ohio/franklin-county/dublin/golf-club-of-dublin","pub":"public","note":"Two Red rows have no gender label on the source."},{"id":"littleturtle","n":"The Golf Club at Little Turtle","c":"Westerville","k":"Franklin","p":[3,4,5,4,5,4,3,4,3,4,5,4,3,5,4,3,4,4],"s":[16,12,2,6,10,4,18,8,14,3,13,15,17,5,7,9,11,1],"t":[["Blue",70.5,135,6317,""],["Blue/White",69.6,133,6138,""],["White",69.0,129,5980,""],["White/Black",67.9,127,5776,""],["Black",66.8,123,5525,""],["Silver",63.9,115,4801,""]],"src":"https://stymie.golf/golf-courses/ohio/franklin-county/westerville/the-golf-club-at-little-turtle","pub":"public","note":"Par 71."},{"id":"york","n":"York Golf Club","c":"Columbus","k":"Franklin","p":[4,4,3,4,5,5,3,4,4,4,3,5,3,5,4,3,4,4],"s":[11,5,15,7,1,3,17,9,13,2,12,6,16,4,10,18,14,8],"t":[["Black",72.0,126,6559,""],["Black/Blue",70.9,125,6327,""],["Blue",69.8,125,6092,""],["Blue/Green",69.2,123,5877,""],["Green",68.6,120,5702,""],["Green/Gold",67.2,117,5465,""],["Gold (par 72)",71.6,129,5438,""],["Gold (par 71)",71.1,126,5348,""],["Gold",66.5,116,5348,""],["Gold/Silver (par 72)",69.1,125,5058,""],["Gold/Silver (par 71)",68.6,123,4968,""],["Silver",63.5,109,4591,""]],"src":"https://stymie.golf/golf-courses/ohio/franklin-county/columbus/york-golf-club","pub":"public","note":"Par 71 as loaded; some tees play as par 72. Source lists conflicting slopes; verify."},{"id":"mentel","n":"Mentel Memorial Golf Course","c":"Columbus","k":"Franklin","p":[4,5,5,4,3,4,4,3,4,4,5,3,5,4,4,3,4,4],"s":[11,15,7,17,3,1,9,13,5,2,6,12,8,18,16,10,4,14],"t":[["Blue",72.5,123,0,""],["White",70.6,118,0,""],["Gold",68.9,115,0,""],["Red",68.6,114,0,""]],"src":"https://www.golfpass.com/courses/1278-mentel-memorial-golf-course/scorecard-and-layout","pub":"public","note":"Source's scorecard and tee table disagree on tee names and yardages, so yardage is left blank. Verify ratings."},{"id":"raymond","n":"Raymond Memorial Golf Course","c":"Columbus","k":"Franklin","p":[5,4,4,4,3,5,4,3,4,4,5,4,3,4,4,5,3,4],"s":[10,2,13,12,18,9,4,8,14,1,11,3,6,5,16,7,17,15],"t":[["Blue",72.3,123,6864,""],["White",70.6,119,6460,""],["Yellow",68.2,114,5990,""],["Orange",64.2,104,5156,""],["Purple",59.5,94,3400,""]],"src":"https://stymie.golf/golf-courses/ohio/franklin-county/columbus/raymond-memorial-golf-course","pub":"public","note":"Source does not say which tee the stroke index applies to."},{"id":"delaware","n":"Delaware Golf Club","c":"Delaware","k":"Delaware","p":[4,4,4,5,3,5,4,3,4,4,4,4,5,3,4,4,4,3],"s":[16,2,10,14,8,6,18,12,4,7,1,9,15,17,5,3,13,11],"t":[["Black",72.9,132,6944,""],["Blue",70.6,131,6465,""],["White",67.3,121,5770,""],["Yellow",65.7,118,5430,""],["Red",67.6,123,4936,""]],"src":"https://stymie.golf/golf-courses/ohio/delaware-county/delaware/delaware-golf-club","pub":"public","note":"Par 71."},{"id":"benttree","n":"Bent Tree Golf Club","c":"Sunbury","k":"Delaware","p":[4,3,5,4,4,5,3,4,4,5,4,4,3,4,5,4,3,4],"s":[13,15,7,9,1,3,11,17,5,2,8,12,14,16,10,4,18,6],"t":[["Green",71.7,130,6642,""],["Gold",70.2,124,6239,""],["Black",67.8,120,5763,""],["Silver",64.7,114,5110,""]],"src":"https://stymie.golf/golf-courses/ohio/delaware-county/sunbury/bent-tree-golf-club","pub":"public","note":"Two Silver rows have no gender label on the source."},{"id":"doubleeagle","n":"Double Eagle Golf Club","c":"Galena","k":"Delaware","p":[4,5,4,3,4,5,4,3,4,4,5,4,3,4,4,3,4,5],"s":[7,13,5,17,1,11,3,15,9,10,12,4,18,6,2,16,14,8],"t":[["Blue",75.2,139,7300,""],["White",71.9,131,6535,""],["Green",68.1,117,5760,""],["Red",70.9,125,5300,""]],"src":"https://stymie.golf/golf-courses/ohio/delaware-county/galena/double-eagle-golf-club","pub":"public","note":""},{"id":"safari","n":"Safari Golf Club","c":"Powell","k":"Delaware","p":[4,5,4,4,4,4,4,3,4,4,3,4,5,4,5,3,4,4],"s":[5,15,13,1,7,17,3,11,9,8,12,2,16,6,18,14,10,4],"t":[["Blue",72.7,127,6845,""],["White",69.6,118,6144,""],["Gold",66.9,113,5626,""],["Red",63.3,102,4861,""]],"src":"https://stymie.golf/golf-courses/ohio/delaware-county/powell/safari-golf-club","pub":"public","note":"Two Red rows have no gender label on the source."},{"id":"rattlesnake","n":"Rattlesnake Ridge Golf Club","c":"Sunbury","k":"Delaware","p":[4,3,5,4,4,5,3,4,4,4,4,3,4,4,4,5,3,5],"s":[5,11,7,1,9,13,17,15,3,8,4,14,12,10,2,16,18,6],"t":[["Black",73.9,141,7073,""],["Blue",71.9,137,6636,""],["Copper",70.1,130,6177,""],["Silver",68.1,118,5776,""],["Plum",65.9,114,5273,""]],"src":"https://stymie.golf/golf-courses/ohio/delaware-county/sunbury/rattlesnake-ridge-golf-club","pub":"public","note":""},{"id":"oakhaven","n":"Oakhaven Golf Club","c":"Delaware","k":"Delaware","p":[5,4,3,4,4,5,4,4,3,4,3,4,5,4,5,4,3,4],"s":[7,9,13,11,5,1,17,3,15,18,8,2,6,16,12,10,14,4],"t":[["Black",73.0,124,7054,""],["Blue",71.0,120,6608,""],["White",68.2,114,6059,""],["Gold",63.6,98,5106,""],["Red",61.8,95,4704,""]],"src":"https://stymie.golf/golf-courses/ohio/delaware-county/delaware/oakhaven-golf-club","pub":"public","note":"Two Red rows have no gender label on the source."},{"id":"glenross","n":"Glenross Golf Club","c":"Delaware","k":"Delaware","p":[4,4,3,5,4,4,4,3,4,4,4,4,4,3,5,4,3,4],"s":[11,3,15,1,9,13,5,17,7,12,16,8,2,10,4,14,18,6],"t":[["Black",71.1,128,6527,""],["Blue",68.9,122,6078,""],["White",66.0,116,5494,""],["Red",63.9,110,5028,""]],"src":"https://stymie.golf/golf-courses/ohio/delaware-county/delaware/glenross-golf-club","pub":"unconfirmed","note":"Par 70. Source page does not say whether it is open to the public. Slope for Black is listed as 128 in one place and 130 in another."},{"id":"cumberland","n":"Cumberland Trail Golf Club","c":"Pataskala","k":"Licking","p":[4,5,3,4,5,3,4,4,4,4,3,5,4,4,4,5,3,4],"s":[9,11,17,5,13,15,3,1,7,14,18,2,6,4,12,8,16,10],"t":[["Black",74.1,136,7237,""],["Blue",72.2,129,6801,""],["White",68.8,123,6127,""],["Gold",65.7,116,5439,""],["Red",67.2,118,4884,""]],"src":"https://stymie.golf/golf-courses/ohio/licking-county/pataskala/cumberland-trail-golf-club","pub":"public","note":""},{"id":"kyber","n":"Kyber Run Golf Course","c":"Johnstown","k":"Licking","p":[5,4,4,3,5,3,4,4,4,4,4,5,4,3,4,4,3,5],"s":[8,14,16,4,6,12,10,2,18,5,17,9,3,13,1,7,15,11],"t":[["Blue",71.8,131,6658,""],["White",69.3,124,6141,""],["Gold",65.8,116,5360,""],["Red",66.2,114,4630,""]],"src":"https://stymie.golf/golf-courses/ohio/licking-county/johnstown/kyber-run-golf-course","pub":"public","note":""},{"id":"turnberry","n":"Turnberry Golf Course","c":"Pickerington","k":"Fairfield","p":[5,4,3,4,5,4,3,4,4,4,4,5,3,4,4,3,4,5],"s":[13,5,17,15,11,1,9,7,3,12,6,16,14,8,2,10,4,18],"t":[["Black",72.4,128,6775,""],["Blue",69.9,124,6161,""],["White",68.4,121,5868,""],["Orange",66.5,115,5440,""],["Purple",62.0,102,3812,""]],"src":"https://stymie.golf/golf-courses/ohio/fairfield-county/pickerington/turnberry-golf-course","pub":"public","note":""},{"id":"virtues","n":"The Virtues Golf Club","c":"Nashport","k":"Licking","p":[4,4,4,5,3,4,5,4,3,5,4,3,4,3,4,5,4,4],"s":[9,7,13,1,15,11,5,3,17,8,14,16,2,18,10,6,12,4],"t":[["Black",75.2,139,7243,""],["Blue",72.3,134,6645,""],["White",70.2,127,6180,""],["Gold",67.4,122,5641,""],["Green",64.4,116,4985,""]],"src":"https://stymie.golf/golf-courses/ohio/licking-county/nashport/the-virtues-golf-club","pub":"public","note":"Green tee slopes look backwards on the source (men's higher than women's); verify."},{"id":"echosprings","n":"The Links at Echo Springs","c":"Alexandria","k":"Licking","p":[4,4,5,3,4,5,3,4,4,5,4,4,3,4,4,5,3,5],"s":[3,13,9,5,1,11,17,15,7,14,6,4,16,18,8,12,10,2],"t":[["Black",73.4,133,6875,""],["Blue",70.6,128,6324,""],["White",68.3,117,5842,""],["Gold",64.6,111,5102,""],["Red",65.4,113,4465,""]],"src":"https://stymie.golf/golf-courses/ohio/licking-county/alexandria/the-links-at-echo-springs","pub":"public","note":"Par 73."},{"id":"willowrun","n":"Willow Run Golf Course","c":"Pataskala","k":"Licking","p":[5,4,4,5,3,4,3,4,3,4,3,4,4,5,5,3,4,4],"s":[6,2,10,12,14,4,18,8,16,13,15,7,1,11,5,17,3,9],"t":[["Blue",69.0,125,6139,""],["White",67.5,123,5839,""],["Gold",65.1,116,5272,""],["Red",64.3,114,5087,""]],"src":"https://stymie.golf/golf-courses/ohio/licking-county/sw-pataskala/willow-run-golf-course-sw-pataskala","pub":"public","note":"Par 71. Two Red rows have no gender label on the source."},{"id":"burningtree","n":"Burning Tree Golf Course","c":"Newark","k":"Licking","p":[4,4,4,3,5,4,3,4,4,4,4,4,3,5,4,3,4,4],"s":[3,9,11,17,1,15,13,5,7,4,10,12,18,2,16,14,6,8],"t":[["Blue",67.2,108,5766,""],["White/Blue",66.4,108,5621,""],["White",65.6,107,5476,""],["Gold/White",64.0,102,5107,""],["Gold",62.4,96,4738,""],["Red/Gold",62.1,96,4662,""],["Red",62.0,96,4586,""]],"src":"https://stymie.golf/golf-courses/ohio/licking-county/newark/burning-tree-golf-course","pub":"public","note":"Par 70."},{"id":"clovervalley","n":"Clover Valley Golf Club","c":"Johnstown","k":"Licking","p":[4,4,3,4,4,4,5,3,5,4,5,3,4,4,4,5,3,4],"s":[11,9,15,5,1,7,13,17,3,10,12,18,2,6,14,4,16,8],"t":[["Black",73.6,130,7149,""],["Blue",71.2,126,6609,""],["White",69.7,124,6300,""],["Yellow",68.5,117,6011,""],["Red",66.2,112,5494,""]],"src":"https://stymie.golf/golf-courses/ohio/licking-county/johnstown/clover-valley-golf-club","pub":"unconfirmed","note":"Source page does not say whether it is open to the public. Two Red rows have no gender label."},{"id":"pinehill","n":"Pine Hill Golf Course","c":"Carroll","k":"Fairfield","p":[5,4,3,4,4,4,3,4,5,5,3,4,3,4,4,3,5,5],"s":[14,5,10,16,12,4,8,1,18,6,13,2,17,15,7,9,3,11],"t":[["Blue",69.6,120,6194,""],["White",67.9,117,5855,""],["Gold",63.9,107,4968,""],["Silver",65.3,111,4338,""]],"src":"https://stymie.golf/golf-courses/ohio/fairfield-county/carroll/pine-hill-golf-course","pub":"public","note":""},{"id":"valleyview","n":"Valley View Golf Course","c":"Lancaster","k":"Fairfield","p":[4,3,5,4,5,3,4,4,4,4,3,5,3,5,4,4,4,3],"s":[13,9,11,3,5,15,7,1,17,12,14,8,16,6,2,18,4,10],"t":[["White",68.8,120,6105,""],["Gold",65.1,113,5294,""],["Red",68.1,116,5068,""]],"src":"https://stymie.golf/golf-courses/ohio/fairfield-county/lancaster/valley-view-golf-course-7798","pub":"public","note":"Par 71."},{"id":"tartan","n":"The Club at Tartan Fields","c":"Dublin","k":"Delaware","p":[4,4,4,5,4,3,4,3,5,4,5,4,4,5,3,4,3,4],"s":[12,6,4,18,2,8,10,16,14,9,11,3,17,7,13,1,15,5],"t":[["Palmer",74.4,151,7119,""],["Championship",72.4,147,6712,""],["Gold/Blue",71.1,142,6469,""],["Middle",70.2,139,6257,""],["Blue/White",69.2,135,6017,""],["Tartan",68.4,127,5805,""]],"src":"https://stymie.golf/golf-courses/ohio/delaware-county/dublin/the-club-at-tartan-fields","pub":"unconfirmed","note":"Believed to be a private club (member or guest play); the source page says public, so confirm access. Unlabeled Forward tee left out as it looks like a women's tee."},{"id":"newalbany","n":"New Albany Country Club","c":"New Albany","k":"Franklin","p":[4,3,5,4,3,5,4,4,4,4,3,4,5,3,4,5,4,4],"s":[10,18,14,2,16,12,8,6,4,13,15,1,3,17,5,11,7,9],"t":[["Nicklaus",75.3,138,7333,""],["Black",74.8,136,7219,""],["Blue",72.7,133,6760,""],["Blue/White",71.6,133,6524,""],["White",70.7,134,6356,""],["White/Green",69.7,128,6081,""],["Green",69.0,126,5911,""],["Gold",67.4,122,5559,""],["Gold Hybrid",66.0,120,5290,""]],"src":"https://stymie.golf/golf-courses/ohio/franklin-county/new-albany/new-albany-country-club","pub":"unconfirmed","note":"Believed to be a private club (member or guest play); the source page says public, so confirm access."}],"names":[{"id":"n0","n":"Gahanna Municipal Golf Course","c":"Gahanna","k":"Franklin","src":"https://stymie.golf/golf-courses/ohio/franklin-county/gahanna/gahanna-municipal-golf-course","note":"9-hole course; source shows front nine only."},{"id":"n1","n":"Wilson Road Golf Course","c":"Columbus","k":"Franklin","src":"https://stymie.golf/golf-courses/ohio/franklin-county/columbus/wilson-road-golf-course","note":"9-hole par 3 course; source shows front nine only."},{"id":"n2","n":"Walnut Hill Golf Course","c":"Columbus","k":"Franklin","src":"https://stymie.golf/golf-courses/ohio/franklin-county/columbus/walnut-hill-golf-course","note":"9-hole course; no scorecard on source."},{"id":"n3","n":"Twin Oaks Golf Club","c":"Dublin","k":"Franklin","src":"https://stymie.golf/golf-courses/ohio/franklin-county/dublin/twin-oaks-golf-club-dublin","note":"9-hole course; no scorecard on source."},{"id":"n4","n":"Bridgeview Golf Course","c":"Columbus","k":"Franklin","src":"https://stymie.golf/golf-courses/ohio/franklin-county/columbus/bridgeview-golf-course","note":"9-hole course; no scorecard on source."},{"id":"n5","n":"Blacklick Woods Metro Gold","c":"Reynoldsburg","k":"Franklin","src":"https://stymie.golf/golf-courses/ohio/franklin-county/reynoldsburg/metro-gold-course-at-blacklick-woods-golf-courses","note":"No scorecard on source."},{"id":"n6","n":"Blacklick Woods Metro Green","c":"Reynoldsburg","k":"Franklin","src":"https://stymie.golf/golf-courses/ohio/franklin-county/reynoldsburg/metro-green-course-at-blacklick-woods-golf-courses","note":"No scorecard on source."},{"id":"n7","n":"Phoenix Golf Links","c":"Grove City","k":"Franklin","src":"https://stymie.golf/golf-courses/ohio/franklin-county/grove-city/phoenix-golf-links","note":"No scorecard on source."},{"id":"n8","n":"Minerva Lake Golf Course","c":"Columbus","k":"Franklin","src":"https://stymie.golf/golf-courses/ohio/franklin-county/columbus/minerva-lake-golf-course","note":"No scorecard on source."},{"id":"n9","n":"Landings at Rickenbacker","c":"Groveport","k":"Franklin","src":"https://stymie.golf/golf-courses/ohio/franklin-county/groveport/landings-at-rickenbacker","note":"No scorecard on source."},{"id":"n10","n":"Royal American Golf Links","c":"Galena","k":"Delaware","src":"https://stymie.golf/golf-courses/ohio/delaware-county/galena/royal-american-golf-links","note":"No scorecard on source."},{"id":"n11","n":"Kinsale Golf and Fitness Club","c":"Powell","k":"Delaware","src":"https://stymie.golf/golf-courses/ohio/delaware-county/powell/kinsale-golf-and-fitness-club","note":"No scorecard on source."},{"id":"n12","n":"Little Bear Golf Club","c":"Delaware","k":"Delaware","src":"https://stymie.golf/golf-courses/ohio/delaware-county/delaware/little-bear-golf-club","note":"No scorecard on source."},{"id":"n13","n":"Granville Golf Course","c":"Granville","k":"Licking","src":"https://stymie.golf/golf-courses/ohio/licking-county/granville/granville-golf-course","note":"No scorecard on source."}]};
+const libFind = id => LIB.full.find(c=>c.id===id) || LIB.names.find(c=>c.id===id) || null;
+const teeLabel = t => t[0] + " · " + t[1] + "/" + t[2] + (t[3] ? " · " + t[3] + " yds" : "");
+const RANK_TABLES = { 3:["5-3-1","4-2-0","3-2-1"], 4:["3-2-1-0"] };
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2,5);
+const today = () => { const d = new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
+const clone = o => JSON.parse(JSON.stringify(o));
+const pById = id => players.find(p => p.id === id);
+const num = v => (v === null || v === undefined || v === "" || isNaN(v)) ? null : Number(v);
+const sum = a => a.reduce((x,y) => x + (y||0), 0);
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove("on"),2600); }
+
+// ---------- persistence ----------
+const LS_KEY = "golf-tracker-v1";
+let storageWhy = "";
+function lsRead(){ try{ const raw = localStorage.getItem(LS_KEY); return raw ? JSON.parse(raw) : null; }catch(e){ return null; } }
+function lsWrite(){ try{ localStorage.setItem(LS_KEY, JSON.stringify({ players, settings, rounds })); }catch(e){} }
+function stat(msg,bad){ const e = $("#savestat"); if(!e) return; e.textContent = msg; e.style.color = bad ? "var(--dbl)" : ""; }
+const chain = {};
+function serial(key, fn){ const p = (chain[key] || Promise.resolve()).then(fn, fn); chain[key] = p.catch(()=>{}); return p; }
+const syncFail = e => { stat("Not synced ("+(e && (e.code||"error"))+"), kept on this device", true); toast("Save failed: "+(e && (e.message||e.code))); };
+async function savePlayers(){
+  lsWrite();
+  if(!db){ stat("Saved on this device only", true); return; }
+  try{ await serial("players", () => db.doc("league/players").set({list:players})); stat("Saved ✓"); }catch(e){ syncFail(e); }
+}
+async function saveSettings(){
+  lsWrite();
+  if(!db){ stat("Saved on this device only", true); return; }
+  try{ await serial("settings", () => db.doc("league/settings").set(settings)); stat("Saved ✓"); }catch(e){ syncFail(e); }
+}
+function queueSave(r){
+  lsWrite();
+  dirty[r.id] = (dirty[r.id]||0)+1; const v = dirty[r.id];
+  clearTimeout(timers[r.id]);
+  timers[r.id] = setTimeout(async () => {
+    if(!db){ stat("Saved on this device only", true); if(dirty[r.id]===v) delete dirty[r.id]; return; }
+    try{ await serial("r:"+r.id, () => db.collection("rounds").doc(r.id).set(r)); stat("Saved ✓"); }catch(e){ syncFail(e); }
+    if(dirty[r.id] === v) delete dirty[r.id];
+  }, 500);
+}
+async function deleteRound(id){
+  clearTimeout(timers[id]); delete dirty[id];
+  rounds = rounds.filter(r=>r.id!==id); lsWrite();
+  if(db){ try{ await serial("r:"+id, () => db.collection("rounds").doc(id).delete()); }catch(e){ toast("Delete failed"); } }
+}
+
+// ---------- scoring math ----------
+function cleanHcp(h){ h = Math.round(Number(h)||0); return (h < -10 || h > 100) ? 0 : h; }
+function validIdx(v){ return v !== null && v !== undefined && !isNaN(v) && v >= -10 && v <= 54; }
+function strokesOn(hcp, si){
+  const h = cleanHcp(hcp);
+  if(h >= 0) return Math.floor(h/18) + ((si <= (h % 18)) ? 1 : 0);
+  const a = -h; return -(Math.floor(a/18) + ((si > 18 - (a % 18)) ? 1 : 0));
+}
+function playerRound(r, pid){
+  const sc = (r.scores && r.scores[pid]) || [];
+  const hcp = cleanHcp((r.hcps && r.hcps[pid]) ?? 0);
+  const got = sc.filter(x => x !== null && x !== undefined);
+  const out = sum(sc.slice(0,9).map(x=>x||0)), inn = sum(sc.slice(9,18).map(x=>x||0));
+  const complete = got.length === 18;
+  const parThru = sum(sc.map((x,i)=> (x!==null&&x!==undefined) ? (r.pars[i]||0) : 0));
+  const gross = out + inn;
+  return { out, inn, gross, hcp, thru: got.length, complete, net: complete ? gross - hcp : null, toPar: got.length ? gross - parThru : null, netToPar: complete ? gross - hcp - sum(r.pars) : null };
+}
+function skins(r){
+  const res = { holes:[], totals:{} };
+  r.players.forEach(p => res.totals[p] = 0);
+  let carry = 0, stop = false;
+  for(let i=0;i<18;i++){
+    if(stop){ res.holes.push({n:i+1,status:"pending"}); continue; }
+    const vals = r.players.map(pid => {
+      const s = r.scores?.[pid]?.[i];
+      if(s === null || s === undefined) return null;
+      return r.skinMode === "net" ? s - strokesOn(r.hcps?.[pid], r.si[i]) : s;
+    });
+    if(vals.length < 2 || vals.some(v => v === null)){ stop = true; res.holes.push({n:i+1,status:"pending"}); continue; }
+    const min = Math.min(...vals);
+    const w = r.players.filter((_,k)=>vals[k]===min);
+    if(w.length === 1){
+      const worth = 1 + carry; res.totals[w[0]] += worth;
+      res.holes.push({n:i+1,status:"won",winner:w[0],worth}); carry = 0;
+    } else {
+      if(r.carry) carry++;
+      res.holes.push({n:i+1,status:"tied",carried:!!r.carry});
+    }
+  }
+  res.deadCarry = r.carry ? carry : 0;
+  return res;
+}
+function roundStandings(r){
+  const rows = r.players.map(pid => ({pid, ...playerRound(r,pid)}));
+  const allDone = rows.length>0 && rows.every(x=>x.complete);
+  const sorted = rows.filter(x=>x.complete).sort((a,b)=>a.net-b.net);
+  const pts = {};
+  if(allDone){
+    sorted.forEach((x,i)=>{ const first = sorted.findIndex(y=>y.net===x.net); pts[x.pid] = settings.points[first] || 0; });
+  }
+  return { rows, sorted, allDone, pts };
+}
+function season(){
+  const agg = {};
+  const ensure = pid => agg[pid] ||= { pid, rounds:0, gross:[], net:[], pts:0, skins:0, money:0, ledger:{} };
+  rounds.forEach(r => {
+    const st = roundStandings(r); const sk = skins(r);
+    const gr = gameResults(r); const skinNet = pairwise(sk.totals, r.skinValue||0, r.players);
+    st.rows.forEach(x => {
+      if(x.complete){ const a = ensure(x.pid); a.rounds++; a.gross.push(x.gross); a.net.push(x.net); }
+    });
+    r.players.forEach(pid => {
+      const a = ensure(pid);
+      a.pts += st.pts[pid] || 0;
+      a.skins += sk.totals[pid] || 0;
+      const add = (k,v) => { v = v || 0; a.ledger[k] = (a.ledger[k]||0) + v; a.money += v; };
+      add("skins", skinNet[pid]);
+      Object.keys(gr).forEach(k => add(k, gr[k].money?.[pid]));
+    });
+  });
+  return Object.values(agg).filter(a => a.rounds>0 || a.skins>0 || Math.abs(a.money)>0.001).map(a => ({
+    ...a, avgG: a.gross.length ? sum(a.gross)/a.gross.length : null, avgN: a.net.length ? sum(a.net)/a.net.length : null,
+    bestG: a.gross.length ? Math.min(...a.gross) : null, bestN: a.net.length ? Math.min(...a.net) : null
+  })).sort((a,b)=> b.pts-a.pts || (a.avgN??999)-(b.avgN??999));
+}
+// ---------- games engine ----------
+function gset(r,k){ r.games ||= {}; return r.games[k] ||= { on:false, val:GAMES[k].val }; }
+function gget(r,k){ return r.games?.[k] || { on:false, val:GAMES[k].val }; }
+function gOn(r,k){ return !!(r.games?.[k]?.on); }
+function effTeams(r){ const t = { ...(r.teams||{}) }; r.players.forEach((p,k)=>{ if(!t[p]) t[p] = k<2 ? "A" : "B"; }); return t; }
+function pairwise(counts, val, pids){
+  const n = pids.length, tot = sum(pids.map(p=>counts[p]||0)), out = {};
+  pids.forEach(p => out[p] = Math.round(val*(n*(counts[p]||0) - tot)*100)/100);
+  return out;
+}
+function gHole(r,pid,i){ const sc = r.scores?.[pid]?.[i]; if(sc===null||sc===undefined) return null; return r.gmode==="gross" ? sc : sc - strokesOn(r.hcps?.[pid], r.si[i]); }
+function rankTable(r){ const opts = RANK_TABLES[r.players.length]; if(!opts) return null; const t = gget(r,"rank").table; return (opts.includes(t)?t:opts[0]).split("-").map(Number); }
+function rankPoints(vals, table){
+  const idx = vals.map((v,k)=>k).sort((a,b)=>vals[a]-vals[b]); const pts = Array(vals.length).fill(0);
+  let a = 0;
+  while(a < idx.length){
+    let b = a; while(b+1 < idx.length && vals[idx[b+1]]===vals[idx[a]]) b++;
+    const avg = sum(table.slice(a,b+1))/(b-a+1); for(let k=a;k<=b;k++) pts[idx[k]] = avg; a = b+1;
+  }
+  return pts;
+}
+function gameResults(r){
+  const P = r.players, n = P.length, out = {};
+  const zero = () => Object.fromEntries(P.map(p=>[p,0]));
+  if(gOn(r,"rank")){
+    const tbl = rankTable(r), res = { points:zero() };
+    if(!tbl) res.note = "Needs exactly 3 or 4 players.";
+    else for(let i=0;i<18;i++){
+      const vals = P.map(p=>gHole(r,p,i)); if(vals.some(v=>v===null)) continue;
+      const pts = rankPoints(vals, tbl); P.forEach((p,k)=>{ res.points[p] += pts[k]; });
+    }
+    res.money = pairwise(res.points, gget(r,"rank").val, P); out.rank = res;
+  }
+  if(gOn(r,"stab")){
+    const res = { points:zero() };
+    for(let i=0;i<18;i++) P.forEach(p=>{ const v = gHole(r,p,i); if(v===null) return; res.points[p] += Math.max(0, 2 + r.pars[i] - v); });
+    res.money = pairwise(res.points, gget(r,"stab").val, P); out.stab = res;
+  }
+  if(gOn(r,"nassau")){
+    const val = gget(r,"nassau").val, res = { money:zero(), segs:[] };
+    [["Front 9",0,9],["Back 9",9,18],["Overall",0,18]].forEach(([name,a,b])=>{
+      const tot = {}; let ok = n >= 2;
+      P.forEach(p=>{ let t = 0; for(let i=a;i<b;i++){ const v = gHole(r,p,i); if(v===null){ ok = false; break; } t += v; } tot[p] = t; });
+      if(!ok){ res.segs.push({name,status:"pending"}); return; }
+      const min = Math.min(...P.map(p=>tot[p])), w = P.filter(p=>tot[p]===min);
+      if(w.length===n){ res.segs.push({name,status:"push"}); return; }
+      P.forEach(p=>{ res.money[p] += w.includes(p) ? val*(n-w.length)/w.length : -val; });
+      res.segs.push({name,status:"won",winners:w,tot:min});
+    });
+    P.forEach(p=>{ res.money[p] = Math.round(res.money[p]*100)/100; }); out.nassau = res;
+  }
+  if(gOn(r,"scotch")){
+    const res = { points:{A:0,B:0}, money:zero(), holes:[] }, tm = effTeams(r);
+    const A = P.filter(p=>tm[p]==="A"), B = P.filter(p=>tm[p]==="B");
+    if(n!==4 || A.length!==2 || B.length!==2) res.note = "Needs exactly 4 players, 2 on each team.";
+    else {
+      for(let i=0;i<18;i++){
+        const va = A.map(p=>gHole(r,p,i)), vb = B.map(p=>gHole(r,p,i));
+        if([...va,...vb].some(v=>v===null)){ res.holes.push({n:i+1,pending:true}); continue; }
+        let a = 0, b = 0;
+        const la = Math.min(...va), lb = Math.min(...vb); if(la<lb) a+=2; else if(lb<la) b+=2;
+        const ta = sum(va), tb = sum(vb); if(ta<tb) a+=2; else if(tb<ta) b+=2;
+        const pr = r.ev?.prox?.[i]; if(pr==="A") a+=1; else if(pr==="B") b+=1;
+        const ba = A.some(p=>r.scores[p][i] < r.pars[i]), bb = B.some(p=>r.scores[p][i] < r.pars[i]);
+        if(ba && !bb) a+=1; else if(bb && !ba) b+=1;
+        if(gget(r,"scotch").umb !== false){ if(a===6) a = 12; else if(b===6) b = 12; }
+        res.points.A += a; res.points.B += b; res.holes.push({n:i+1,a,b});
+      }
+      const d = (res.points.A - res.points.B) * gget(r,"scotch").val;
+      A.forEach(p=>{ res.money[p] = d; }); B.forEach(p=>{ res.money[p] = -d; });
+    }
+    out.scotch = res;
+  }
+  if(gOn(r,"greenie")){
+    const res = { points:zero(), lines:[] }, rule = gget(r,"greenie").parRule !== false;
+    for(let i=0;i<18;i++){
+      if(r.pars[i]!==3) continue; const w = r.ev?.greenie?.[i]; if(!w || !P.includes(w)) continue;
+      const sc = r.scores?.[w]?.[i]; const ok = !rule || (sc!==null && sc!==undefined && sc<=3);
+      if(ok) res.points[w]++; res.lines.push({n:i+1,w,ok});
+    }
+    res.money = pairwise(res.points, gget(r,"greenie").val, P); out.greenie = res;
+  }
+  if(gOn(r,"birdie")){
+    const res = { points:zero() };
+    P.forEach(p=>{ for(let i=0;i<18;i++){ const sc = r.scores?.[p]?.[i]; if(sc!==null && sc!==undefined && sc<r.pars[i]) res.points[p]++; } });
+    res.money = pairwise(res.points, gget(r,"birdie").val, P); out.birdie = res;
+  }
+  if(gOn(r,"bbb")){
+    const res = { points:zero() };
+    for(let i=0;i<18;i++){ const e = r.ev?.bbb?.[i] || {}; ["bingo","bango","bongo"].forEach(f=>{ if(e[f] && P.includes(e[f])) res.points[e[f]]++; }); }
+    res.money = pairwise(res.points, gget(r,"bbb").val, P); out.bbb = res;
+  }
+  return out;
+}
+const fp = v => (Math.round(v*100)/100).toString();
+function gamesConfigCard(r){
+  const ro = canWrite ? "" : "disabled", n = r.players.length;
+  const avail = k => k==="rank" ? (n===3||n===4) : k==="scotch" ? n===4 : n>=2;
+  const rows = SHOWN.map(k=>{
+    const g = gget(r,k), ok = avail(k); let extra = "";
+    if(k==="rank" && ok){ const opts = RANK_TABLES[n], cur = opts.includes(g.table) ? g.table : opts[0];
+      extra = `<select data-k="gtable" ${ro}>${opts.map(o=>`<option ${o===cur?"selected":""}>${o}</option>`).join("")}</select>`; }
+    if(k==="greenie") extra = `<label><input type="checkbox" data-k="parrule" ${g.parRule!==false?"checked":""} ${ro}> Must make par</label>`;
+    if(k==="scotch") extra = `<label><input type="checkbox" data-k="umb" ${g.umb!==false?"checked":""} ${ro}> Umbrella (sweep doubles)</label>`;
+    return `<tr><td class="l"><label><input type="checkbox" data-k="gon" data-g="${k}" ${g.on?"checked":""} ${ro}> <b>${GAMES[k].name}</b></label><div class="small">${GAMES[k].note}${ok?"":` <b class="warn">Needs ${k==="scotch"?"exactly 4 players":"3 or 4 players"}; this round has ${n}.</b>`}</div></td>
+      <td><input type="number" step="0.5" min="0" style="width:70px" data-k="gval" data-g="${k}" value="${g.val}" ${ro}></td><td class="l">${extra}</td></tr>`;
+  }).join("");
+  const tm = effTeams(r);
+  const teams = (gOn(r,"scotch") && n===4) ? `<div class="row"><b>Scotch teams:</b>${r.players.map(p=>`<label>${nm(p)} <select data-k="team" data-p="${p}" ${ro}><option value="A" ${tm[p]==="A"?"selected":""}>Team A</option><option value="B" ${tm[p]==="B"?"selected":""}>Team B</option></select></label>`).join("")}</div>` : "";
+  return `<div class="card"><h2>Games</h2>
+    <p class="sub">Skins are always on. Turn on extras for this round and set the dollar value. Every game settles between players, so it's zero-sum.</p>
+    <div class="row"><label>Games scored on <select data-k="gmode" ${ro}><option value="net" ${r.gmode!=="gross"?"selected":""}>Net</option><option value="gross" ${r.gmode==="gross"?"selected":""}>Gross</option></select></label><span class="small">Greenies ignore this.</span></div>
+    <div class="scroll"><table><thead><tr><th class="l">Game</th><th>$ value</th><th class="l">Options</th></tr></thead><tbody>${rows}</tbody></table></div>${teams}</div>`;
+}
+function eventsCard(r){
+  const ro = canWrite ? "" : "disabled", P = r.players, parts = [], H = [...Array(18).keys()];
+  const sel = (attrs, cur, opts) => `<select ${attrs} ${ro}><option value="">–</option>${opts.map(([v,l])=>`<option value="${v}" ${cur===v?"selected":""}>${l}</option>`).join("")}</select>`;
+  const plOpts = P.map(p=>[p, esc(pById(p)?.name || "?")]);
+  if(gOn(r,"greenie")){
+    const par3 = H.filter(i=>r.pars[i]===3);
+    parts.push(`<h3>Greenies (par 3s)</h3>` + (par3.length ? `<div class="row">${par3.map(i=>`<label>Hole ${i+1} ${sel(`data-k="ev_greenie" data-i="${i}"`, r.ev?.greenie?.[i]||"", plOpts)}</label>`).join("")}</div>` : `<p class="small">No par 3s on this card. Fix the pars above.</p>`));
+  }
+  if(gOn(r,"bbb")){
+    parts.push(`<h3>Bingo Bango Bongo</h3><div class="scroll"><table><thead><tr><th>Hole</th><th>Bingo<br><span class="small">first on</span></th><th>Bango<br><span class="small">closest</span></th><th>Bongo<br><span class="small">first in</span></th></tr></thead><tbody>${H.map(i=>`<tr><td>${i+1}</td>${["bingo","bango","bongo"].map(f=>`<td>${sel(`data-k="ev_bbb" data-f="${f}" data-i="${i}"`, r.ev?.bbb?.[i]?.[f]||"", plOpts)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`);
+  }
+  if(gOn(r,"scotch") && P.length===4){
+    parts.push(`<h3>Scotch: closest to the pin (1 point)</h3><div class="row">${H.map(i=>`<label>${i+1} ${sel(`data-k="ev_prox" data-i="${i}"`, r.ev?.prox?.[i]||"", [["A","Team A"],["B","Team B"]])}</label>`).join("")}</div>`);
+  }
+  return parts.length ? `<div class="card"><h2>Side game entries</h2>${parts.join("")}</div>` : "";
+}
+function gamesResults(r){
+  const gr = gameResults(r), keys = Object.keys(gr); if(!keys.length) return "";
+  const P = r.players;
+  const blocks = keys.map(k=>{
+    const res = gr[k]; let body = "";
+    if(res.note) body += `<p class="small">${esc(res.note)}</p>`;
+    if(k==="scotch" && !res.note){
+      const tm = effTeams(r), names = t => P.filter(p=>tm[p]===t).map(p=>nm(p)).join(" & ");
+      body += `<div class="row"><span class="pill">${names("A")}: ${res.points.A} pts</span><span class="pill">${names("B")}: ${res.points.B} pts</span></div>`;
+      body += `<div class="scroll"><table><thead><tr><th>Hole</th><th>Team A</th><th>Team B</th></tr></thead><tbody>${res.holes.map(h=>h.pending?`<tr><td>${h.n}</td><td colspan="2" class="small">waiting on scores</td></tr>`:`<tr><td>${h.n}</td><td>${h.a}</td><td>${h.b}</td></tr>`).join("")}</tbody></table></div>`;
+    } else if(k==="nassau"){
+      body += `<table><thead><tr><th class="l">Bet</th><th class="l">Result</th></tr></thead><tbody>${res.segs.map(sg=>`<tr><td class="l">${sg.name}</td><td class="l">${sg.status==="won"?`<span class="win">${sg.winners.map(w=>nm(w)).join(" & ")}</span> (${sg.tot})`:sg.status==="push"?"Push":"Waiting on scores"}</td></tr>`).join("")}</tbody></table>`;
+    } else if(res.points){
+      body += `<div class="row">${P.map(p=>`<span class="pill">${nm(p)}: ${fp(res.points[p])}</span>`).join(" ")}</div>`;
+    }
+    if(k==="greenie" && res.lines.length) body += `<p class="small">${res.lines.map(l=>`Hole ${l.n}: ${nm(l.w)}${l.ok?"":" (needs par or better, not counted)"}`).join(" · ")}</p>`;
+    if(res.money && !res.note) body += `<div class="row">${P.map(p=>`<span class="pill ${res.money[p]>0?"win":""}">${nm(p)}: ${money(res.money[p])}</span>`).join(" ")}</div>`;
+    return `<h3>${GAMES[k].name}</h3>${body}`;
+  }).join("");
+  return `<div class="card"><h2>Side games, ${r.gmode==="gross"?"gross":"net"}</h2>${blocks}</div>`;
+}
+function gamesView(){
+  const s = season();
+  const keys = ["skins", ...Object.keys(GAMES)].filter(k => s.some(a => Math.abs(a.ledger[k]||0) > 0.001));
+  const lab = k => k==="skins" ? "Skins" : GAMES[k].name;
+  const ledger = (s.length && keys.length) ? `<div class="card"><h2>Season money ledger</h2><div class="scroll"><table><thead><tr><th class="l">Player</th>${keys.map(k=>`<th>${lab(k)}</th>`).join("")}<th>Total</th></tr></thead><tbody>${s.map(a=>`<tr><td class="l"><b>${nm(a.pid)}</b></td>${keys.map(k=>`<td>${money(a.ledger[k]||0)}</td>`).join("")}<td class="win">${money(a.money)}</td></tr>`).join("")}</tbody></table></div><p class="small">Positive means you're owed, negative means you owe. Each game nets to zero across the group.</p></div>` : `<div class="card empty">No game money yet. Turn games on inside a round.</div>`;
+  const L = (u,t) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+  const rules = `<div class="card src"><h2>How the games work</h2><ul>
+    <li><b>Points game.</b> 3 players: Nines 5-3-1, Split Sixes 4-2-0, or 3-2-1. 4 players: Win, Place, Show at 3-2-1-0. Ties split the points for the places they cover. Money settles per point on the differences. Sources: ${L("https://www.golfcompendium.com/2022/10/win-place-show-golf-game.html","Win, Place and Show")}, ${L("https://www.golfcompendium.com/2024/04/split-sixes.html","Split Sixes")}.</li>
+    <li><b>Six-Point Scotch.</b> 2 points low ball, 2 combined total, 1 closest to the pin, 1 birdie. A team sweeping all six doubles to 12 (umbrella). Source: ${L("https://thefriedegg.com/b-draddy-game-week-six-point-scotch/","The Fried Egg")}. House rules here, since the source is silent: a tied category pays nobody, the birdie point needs a gross birdie with the other team having none, and closest to the pin is entered by hand.</li>
+    <li><b>Nassau.</b> Three bets: front nine, back nine, overall. Ties push. Source: ${L("https://archive.triblive.com/news/popular-golf-side-bets-and-betting-games/","Tribune-Review")}.</li>
+    <li><b>Greenies.</b> On the green in regulation and closest on a par 3, and by default you must make par or better. Source: ${L("https://thegolfnewsnet.com/ryan_ballengee/2016/07/08/what-is-junk-in-golf-dots-trash-garbage-birdies-greenies-sandies-50976/","Golf News Net")}.</li>
+</ul></div>`;
+  return ledger + rules;
+}
+
+// ---------- handicap calculator + hole entry helpers ----------
+function teesStatus(r){
+  const par = sum(r.pars), slope = num(r.slope), rating = num(r.rating), allow = num(r.allow), bad = [];
+  if(slope !== null && (slope < 55 || slope > 155)) bad.push("Slope should be 55 to 155.");
+  if(rating !== null && Math.abs(rating - par) > 20) bad.push("Course rating should be close to par ("+par+").");
+  if(allow !== null && (allow < 1 || allow > 100)) bad.push("Allowance should be 1 to 100.");
+  return bad;
+}
+function calcHandicaps(r){
+  const ok = teesStatus(r).length === 0;
+  const par = sum(r.pars), slope = num(r.slope) || 113, rating = num(r.rating) ?? par, allow = (num(r.allow) ?? 100)/100;
+  const rows = r.players.map(pid => {
+    const p = pById(pid), ix = p ? num(p.idx) : null;
+    if(ix === null) return { pid, idx:null };
+    if(!validIdx(ix)) return { pid, idx:ix, badIdx:true };
+    if(!ok) return { pid, idx:ix, badTees:true };
+    const raw = ix * (slope/113) + (rating - par);
+    return { pid, idx:ix, ch:Math.round(raw), pl:Math.round(raw*allow) };
+  });
+  const have = rows.filter(x => x.pl !== undefined);
+  if(r.lowMan && have.length){ const m = Math.min(...have.map(x=>x.pl)); have.forEach(x=>{ x.pl -= m; }); }
+  return rows;
+}
+function autoApply(r){
+  r.hcps ||= {};
+  calcHandicaps(r).forEach(x => { if(x.pl !== undefined && !r.manual?.[x.pid]) r.hcps[x.pid] = x.pl; });
+}
+function calcRowsHtml(r){
+  const rows = calcHandicaps(r);
+  return rows.map(x => {
+    const used = r.hcps?.[x.pid] ?? 0, usedBad = Math.round(Number(used)||0) !== cleanHcp(used);
+    const man = r.manual?.[x.pid] ? ` <span class="small">(manual)</span>` : "";
+    const idxCell = x.idx===null ? "–" : x.badIdx ? `<span class="warn">⚠</span>` : x.idx;
+    const dash = x.pl === undefined;
+    return `<tr><td class="l"><b>${nm(x.pid)}</b></td><td>${idxCell}</td><td>${dash?"–":x.ch}</td><td class="win">${dash?"–":x.pl}</td><td>${usedBad?`<span class="warn">⚠ ${cleanHcp(used)}</span>`:cleanHcp(used)}${man}</td></tr>`;
+  }).join("") || `<tr><td colspan="5" class="empty">Pick who played.</td></tr>`;
+}
+function calcWarnHtml(r){
+  const w = teesStatus(r), rows = calcHandicaps(r);
+  const bi = rows.filter(x=>x.badIdx).map(x=>pById(x.pid)?.name || "?");
+  const ni = rows.filter(x=>x.idx===null).map(x=>pById(x.pid)?.name || "?");
+  const out = [...w];
+  if(bi.length) out.push("Handicap Index looks wrong for "+bi.join(", ")+". Fix it under Players & Rules (valid range is -10 to 54).");
+  if(ni.length) out.push("No Handicap Index yet for "+ni.join(", ")+", so their strokes stay as typed in the HCP column.");
+  return out.map(m=>`<div class="warn">${esc(m)}</div>`).join("");
+}
+function updateCalc(r){ const el = $("#calcbody"); if(el) el.innerHTML = calcRowsHtml(r); const w = $("#calcwarn"); if(w) w.innerHTML = calcWarnHtml(r); }
+function syncHcpUi(r){
+  document.querySelectorAll('input[data-k="hcp"]').forEach(inp => { const v = r.hcps?.[inp.dataset.p]; if(v !== undefined) inp.value = cleanHcp(v); });
+  r.players.forEach(pid => updateRow(r,pid));
+  updateCalc(r);
+  if(entryMode === "hole") refreshHole(r); else renderResults(r);
+}
+function firstOpenHole(r){
+  for(let i=0;i<18;i++){ if(r.players.some(p => { const v = r.scores?.[p]?.[i]; return v===null || v===undefined; })) return i; }
+  return 17;
+}
+const selH = (attrs, cur, opts, ro) => `<select ${attrs} ${ro}><option value="">–</option>${opts.map(([v,l])=>`<option value="${v}" ${cur===v?"selected":""}>${l}</option>`).join("")}</select>`;
+function holeDone(r,i){ return r.players.length>0 && r.players.every(p => { const v = r.scores?.[p]?.[i]; return v!==null && v!==undefined; }); }
+function scheduleAdvance(r,i){
+  clearTimeout(advTimer); advFor = i;
+  advTimer = setTimeout(() => {
+    advTimer = null; advFor = -1;
+    if(curHole !== i || !holeDone(r,i)) return;
+    if(i >= 17){ toast("Round complete. Results are below."); return; }
+    curHole = i+1; refreshHole(r);
+    const el = $("#holecard"); if(el && el.scrollIntoView) el.scrollIntoView({behavior:"smooth", block:"start"});
+  }, 700);
+}
+function scoreCell(p,j){ return document.querySelector(`input[data-k="score"][data-p="${p}"][data-i="${j}"]`); }
+function nextScoreCell(inp){
+  const r = rounds.find(x=>x.id===activeRound); if(!r) return null;
+  const pid = inp.dataset.p, i = +inp.dataset.i;
+  if(i < 17) return scoreCell(pid, i+1);
+  const at = r.players.indexOf(pid); return (at>=0 && at<r.players.length-1) ? scoreCell(r.players[at+1], 0) : null;
+}
+function prevScoreCell(inp){ const i = +inp.dataset.i; return i>0 ? scoreCell(inp.dataset.p, i-1) : null; }
+function gridAdvance(inp, v){
+  clearTimeout(gridTimer);
+  const go = () => { const n = nextScoreCell(inp); if(n){ n.focus(); if(n.select) n.select(); } };
+  if(String(inp.value).length >= 2 || v >= 2) go(); else gridTimer = setTimeout(go, 700);
+}
+function updateParCells(r){
+  document.querySelectorAll("[data-parcell]").forEach(el => { el.textContent = r.pars[+el.dataset.parcell]; });
+  const o = sum(r.pars.slice(0,9)), n = sum(r.pars.slice(9));
+  document.querySelectorAll("[data-parsum]").forEach(el => { const k = el.dataset.parsum; el.textContent = k==="out" ? o : k==="in" ? n : o+n; });
+}
+function syncParInputs(r, skip){
+  document.querySelectorAll('input[data-k="pars"],input[data-k="si"]').forEach(inp => { if(inp===skip) return; const v = r[inp.dataset.k]?.[+inp.dataset.i]; if(v!==undefined) inp.value = v; });
+}
+function holeInner(r){
+  const i = curHole, P = r.players, ro = canWrite ? "" : "disabled", par = r.pars[i], si = r.si[i];
+  const jump = [...Array(18).keys()].map(j=>`<button class="hb ${j===i?"on":""} ${holeDone(r,j)?"done":""}" data-act="holenav" data-i="${j}">${j+1}</button>`).join("");
+  const cards = P.map(pid => {
+    const p = pById(pid); if(!p) return "";
+    const v = r.scores?.[pid]?.[i], st = strokesOn(r.hcps?.[pid], si), pr = playerRound(r,pid);
+    const has = v!==null && v!==undefined;
+    const cls = !has ? "" : v < par ? "under" : v === par+1 ? "bog" : v >= par+2 ? "dbl" : "";
+    const stroke = st>0 ? `gets ${st} stroke${st>1?"s":""}` : st<0 ? `gives back ${-st}` : "";
+    const q = [[par-1,"Birdie"],[par,"Par"],[par+1,"Bogey"],[par+2,"Double"]].map(([n,l])=>`<button class="b alt q ${v===n?"sel":""}" data-act="setscore" data-p="${pid}" data-i="${i}" data-v="${n}" ${ro}>${l}</button>`).join("");
+    return `<div class="pcard"><div class="row" style="justify-content:space-between;margin-bottom:0"><b>${esc(p.name)}</b><span class="small">${pr.thru?`Thru ${pr.thru}: ${pr.gross} (${signed(pr.toPar)})`:"Not started"}${stroke?" · "+stroke:""}</span></div>
+      <div class="stepper"><button class="b alt" data-act="step" data-d="-1" data-p="${pid}" data-i="${i}" ${ro}>−</button><span class="big ${cls}">${has?v:"–"}</span><button class="b alt" data-act="step" data-d="1" data-p="${pid}" data-i="${i}" ${ro}>+</button></div>
+      <div class="qrow">${q}</div></div>`;
+  }).join("");
+  const plOpts = P.map(p=>[p, esc(pById(p)?.name || "?")]);
+  const ev = [];
+  if(gOn(r,"greenie") && par===3) ev.push(`<label>Greenie winner ${selH(`data-k="ev_greenie" data-i="${i}"`, r.ev?.greenie?.[i]||"", plOpts, ro)}</label>`);
+  if(gOn(r,"bbb")) ev.push(`<div>${["bingo","bango","bongo"].map(f=>`<label>${f[0].toUpperCase()+f.slice(1)} ${selH(`data-k="ev_bbb" data-f="${f}" data-i="${i}"`, r.ev?.bbb?.[i]?.[f]||"", plOpts, ro)}</label>`).join("")}</div>`);
+  if(gOn(r,"scotch") && P.length===4) ev.push(`<label>Scotch closest to pin ${selH(`data-k="ev_prox" data-i="${i}"`, r.ev?.prox?.[i]||"", [["A","Team A"],["B","Team B"]], ro)}</label>`);
+  return `<div class="row" style="justify-content:space-between;flex-wrap:nowrap"><button class="b alt" data-act="holenav" data-d="-1" ${i===0?"disabled":""}>‹ Prev</button>
+    <div style="text-align:center"><div style="font-size:22px;font-weight:800">Hole ${i+1}</div>
+    <div class="small">Par <input type="number" style="width:54px;padding:4px 6px" data-k="pars" data-i="${i}" value="${par}" ${ro}> · SI <input type="number" style="width:54px;padding:4px 6px" data-k="si" data-i="${i}" value="${si}" ${ro}></div></div>
+    <button class="b" data-act="holenav" data-d="1" ${i===17?"disabled":""}>Next ›</button></div>
+    <div class="hbar">${jump}</div>
+    <label class="chk" style="margin-bottom:4px"><input type="checkbox" data-k="autoadv" ${autoAdv?"checked":""}> Auto-advance when every score is in</label>
+    ${ev.length ? `<h3>Side games, hole ${i+1}</h3><div class="evbox">${ev.join("")}</div>` : ""}
+    ${cards || `<p class="empty">Pick who played under Round setup.</p>`}`;
+}
+function refreshHole(r){ const el = $("#holecard"); if(el) el.innerHTML = holeInner(r); renderResults(r); }
+
+const f1 = v => v===null||v===undefined ? "–" : (Math.round(v*10)/10).toString();
+const money = v => (v<0?"-":"") + "$" + (Math.round(Math.abs(v)*100)/100).toString();
+const signed = v => v===null||v===undefined ? "–" : (v>0?"+":"")+v;
+const nm = pid => esc(pById(pid)?.name || "Former player");
+
+// ---------- rendering ----------
+const NAVICON = {"live": "<path d=\"M3 12h4l3-8 4 16 3-8h4\"/>", "standings": "<path d=\"M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z\"/><path d=\"M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3\"/>", "rounds": "<rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"2\"/><path d=\"M9 8h6M9 12h6M9 16h3\"/>", "skins": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M14.5 9.2c-.6-1-1.7-1.4-2.7-1.2-1.2.2-2 1-2 2 0 2.6 4.6 1.4 4.6 4 0 1.1-1 2-2.4 2.1-1.2.1-2.3-.4-2.9-1.4M12 6v2M12 16v2\"/>", "games": "<rect x=\"3\" y=\"7\" width=\"18\" height=\"11\" rx=\"3\"/><path d=\"M8 10v5M5.5 12.5h5M15.5 11h.01M18 14h.01\"/>", "setup": "<circle cx=\"9\" cy=\"8\" r=\"3\"/><path d=\"M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M17 5.5a3 3 0 0 1 0 5.5M18 14.3c1.8.7 3 2.3 3 4.2\"/>"};
+function renderTabs(){
+  const t = [["live","Live"],["standings","Standings"],["rounds","Rounds"],["skins","Skins"],["games","Games"],["setup","Setup"]];
+  $("#tabs").innerHTML = t.map(([k,l]) => `<button data-act="tab" data-k="${k}" class="${tab===k?"on":""}"><svg viewBox="0 0 24 24" aria-hidden="true">${NAVICON[k]}</svg><span>${l}</span></button>`).join("");
+}
+function renderBanner(){
+  let msg = "";
+  if(booting) msg = "";
+  else if(!db) msg = "This view can't reach shared storage ("+esc(storageWhy || "unavailable")+"). Everything you enter is kept on this device only, so your buddies won't see it. If you're looking at the chat preview, open the tracker from its own link instead.";
+  else if(!canWrite) msg = "You're in read-only mode. Ask the owner to give you Contributor access so you can enter scores.";
+  $("#banner").innerHTML = msg ? `<div class="banner">${msg}</div>` : "";
+}
+function render(){
+  renderTabs(); renderBanner();
+  const v = $("#view");
+  if(booting){ v.innerHTML = `<div class="empty">Connecting…</div>`; return; }
+  if(db && !(loaded.players && loaded.settings && loaded.rounds)){ v.innerHTML = `<div class="empty">Loading…</div>`; return; }
+  if(tab==="live") v.innerHTML = liveView();
+  else if(tab==="standings") v.innerHTML = standingsView();
+  else if(tab==="rounds") { v.innerHTML = roundsView(); const r = rounds.find(x=>x.id===activeRound); if(r) renderResults(r); }
+  else if(tab==="skins") v.innerHTML = skinsView();
+  else if(tab==="games") v.innerHTML = gamesView();
+  else v.innerHTML = setupView();
+}
+let pendingRender = false;
+const isTyping = a => a && a.closest && a.closest("#view") && /^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName);
+function safeRender(){
+  if(isTyping(document.activeElement)){
+    pendingRender = true;
+    if(tab==="rounds"){ const r = rounds.find(x=>x.id===activeRound); if(r) renderResults(r); }
+    return;
+  }
+  pendingRender = false; render();
+}
+
+function standingsView(){
+  const s = season();
+  if(!s.length) return `<div class="card empty">No finished rounds yet. Add players under <b>Players &amp; Rules</b>, then start a round.</div>`;
+  const pts = settings.points.join(" / ");
+  return `<div class="card"><h2>Season standings</h2>
+  <p class="sub">Points per round go to net finish (${esc(pts)} for 1st / 2nd / ...). Only rounds where everyone finished all 18 holes award points. Averages use completed rounds. Net $ is up or down across skins and every side game.</p>
+  <div class="scroll"><table><thead><tr><th>#</th><th class="l">Player</th><th>Pts</th><th>Rds</th><th>Avg gross</th><th>Avg net</th><th>Best gross</th><th>Best net</th><th>Skins</th><th>Net $</th></tr></thead><tbody>
+  ${s.map((a,i)=>`<tr><td>${i+1}</td><td class="l"><b>${nm(a.pid)}</b></td><td class="win">${a.pts}</td><td>${a.rounds}</td><td>${f1(a.avgG)}</td><td>${f1(a.avgN)}</td><td>${f1(a.bestG)}</td><td>${f1(a.bestN)}</td><td>${a.skins}</td><td>${money(a.money)}</td></tr>`).join("")}
+  </tbody></table></div></div>`;
+}
+
+function roundsView(){
+  const list = [...rounds].sort((a,b)=> (b.date||"").localeCompare(a.date||""));
+  if(!activeRound || !rounds.find(r=>r.id===activeRound)) activeRound = list[0]?.id || null;
+  const head = `<div class="row"><button class="b" data-act="newround" ${canWrite?"":"disabled"}>+ New round</button></div>
+  ${list.length ? `<div class="rlist">${list.map(r=>`<div class="rcard ${r.id===activeRound?"on":""}" data-act="pick" data-id="${r.id}"><b>${esc(r.date)}</b><br>${esc(r.course||"Course")}</div>`).join("")}</div>` : ""}`;
+  const r = rounds.find(x=>x.id===activeRound);
+  if(!r) return head + `<div class="card empty">No rounds yet. Hit <b>New round</b> to start one.</div>`;
+  return head + roundEditor(r);
+}
+
+function libPicker(r, ro){
+  const lc = r.libId ? libFind(r.libId) : null;
+  const grp = k => LIB.full.filter(c=>c.k===k).sort((a,b)=>a.n.localeCompare(b.n)).map(c=>`<option value="${c.id}" ${r.libId===c.id?"selected":""}>${esc(c.n)} (${esc(c.c)})</option>`).join("");
+  const opts = ["Franklin","Delaware","Licking","Fairfield"].map(k=>`<optgroup label="${k} County">${grp(k)}</optgroup>`).join("")
+    + `<optgroup label="Scorecard not on file, enter by hand">${LIB.names.map(c=>`<option value="${c.id}" ${r.libId===c.id?"selected":""}>${esc(c.n)} (${esc(c.c)})</option>`).join("")}</optgroup>`;
+  let tee = "", info = "";
+  if(lc && lc.t){
+    const cur = r.libTee === undefined || r.libTee === "" || r.libTee === null ? "" : String(r.libTee);
+    tee = `<label>Tee <select data-k="libtee" ${ro}><option value="">Pick a tee…</option>${lc.t.map((t,i)=>`<option value="${i}" ${cur===String(i)?"selected":""}>${esc(teeLabel(t))}</option>`).join("")}</select></label>`;
+    if(cur==="") info += `<div class="warn">Pick a tee so slope and rating are filled in.</div>`;
+  }
+  if(lc) info += `<p class="small">${lc.pub==="unconfirmed" ? "<b>Check that this course is open to the public.</b> " : ""}${lc.t ? "Pars and stroke index loaded. " : ""}${esc(lc.note||"")} ${lc.t?"Men's tees only. Stroke index is one set for all tees. ":""}Data is from a third-party listing, <a href="${lc.src}" target="_blank" rel="noopener">source</a>. Confirm against the course's own scorecard.</p>`;
+  return `<div class="row"><label>Columbus area courses <select data-k="libcourse" ${ro}><option value="">Choose a course…</option>${opts}</select></label>${tee}</div>${info}`;
+}
+function roundEditor(r){
+  const ro = canWrite ? "" : "disabled";
+  const inRound = new Set(r.players);
+  const chips = players.filter(p=>p.active!==false || inRound.has(p.id)).map(p=>`<span class="chip ${inRound.has(p.id)?"on":""}" data-act="toggleplayer" data-p="${p.id}">${esc(p.name)}</span>`).join("");
+  const holes = [...Array(18).keys()];
+  const hdr = i => `<th>${i+1}</th>`;
+  const parTh = i => `<th data-parcell="${i}">${r.pars[i]}</th>`;
+  const rowsP = r.players.map(pid => {
+    const p = pById(pid); if(!p) return "";
+    const sc = r.scores?.[pid] || [];
+    const cell = i => `<td><input class="s" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" data-k="score" data-p="${pid}" data-i="${i}" value="${sc[i] ?? ""}" ${ro}></td>`;
+    return `<tr data-row="${pid}"><td class="sticky">${esc(p.name)}</td>
+      ${holes.slice(0,9).map(cell).join("")}<td class="tot nine" data-c="out"></td>
+      ${holes.slice(9).map(cell).join("")}<td class="tot nine" data-c="in"></td><td class="tot" data-c="tot"></td>
+      <td><input class="h" type="number" inputmode="numeric" data-k="hcp" data-p="${pid}" value="${cleanHcp(r.hcps?.[pid])}" ${ro}></td><td class="tot" data-c="net"></td></tr>`;
+  }).join("");
+  const courseOpts = (settings.courses||[]).map(c=>`<option value="${esc(c.name)}">${esc(c.name)}</option>`).join("");
+  const courseCard = `<details id="cardbox" ${cardOpen?"open":""} style="margin:6px 0 10px"><summary class="small"><b>Course card: pars &amp; stroke index</b> (tap to edit)</summary>
+    <div class="scroll grid"><table><thead><tr><th class="sticky">Hole</th>${holes.map(hdr).join("")}</tr></thead><tbody>
+    <tr><th class="sticky">Par</th>${holes.map(i=>`<td><input class="m" type="number" inputmode="numeric" data-k="pars" data-i="${i}" value="${r.pars[i]}" ${ro}></td>`).join("")}</tr>
+    <tr><th class="sticky">SI</th>${holes.map(i=>`<td><input class="m" type="number" inputmode="numeric" data-k="si" data-i="${i}" value="${r.si[i]}" ${ro}></td>`).join("")}</tr></tbody></table></div>
+    <p class="small">Stroke index is the hole's difficulty rank on the scorecard (1 = hardest). It decides where strokes land on net games.</p></details>`;
+  const setupInner = `<div class="row">
+      <label>Date <input type="date" data-k="date" value="${esc(r.date)}" ${ro}></label>
+      <label>Course <input type="text" data-k="course" value="${esc(r.course||"")}" placeholder="Course name" ${ro}></label>
+    </div>
+    ${libPicker(r, ro)}
+    <div class="row"><label>Saved courses <select data-k="courseload" ${ro}><option value="">Load…</option>${courseOpts}</select></label>
+      <button class="b alt" data-act="savecourse" ${ro}>Save this course card</button><span class="small">Saves pars, stroke index, slope and rating under the course name.</span></div>
+    ${courseCard}
+    <div class="row"><label>Who played</label><div class="chips">${chips || '<span class="small">Add players under Players &amp; Rules first.</span>'}</div></div>
+    <div class="row">
+      <label>Skin value $ <input type="number" step="0.5" min="0" style="width:80px" data-k="skinValue" value="${r.skinValue}" ${ro}></label>
+      <label>Skins on <select data-k="skinMode" ${ro}><option value="net" ${r.skinMode==="net"?"selected":""}>Net</option><option value="gross" ${r.skinMode==="gross"?"selected":""}>Gross</option></select></label>
+      <label><input type="checkbox" data-k="carry" ${r.carry?"checked":""} ${ro}> Carryovers</label>
+    </div>
+    <h3>Tees &amp; handicaps</h3>
+    <div class="row">
+      <label>Slope <input type="number" style="width:80px" data-k="slope" value="${r.slope ?? 113}" ${ro}></label>
+      <label>Course rating <input type="number" step="0.1" style="width:90px" data-k="rating" value="${r.rating ?? ""}" placeholder="${sum(r.pars)}" ${ro}></label>
+      <label>Allowance % <input type="number" style="width:70px" data-k="allow" value="${r.allow ?? 100}" ${ro}></label>
+      <label><input type="checkbox" data-k="lowman" ${r.lowMan?"checked":""} ${ro}> Play off the low man</label>
+    </div>
+    <div class="scroll"><table class="compact"><thead><tr><th class="l">Player</th><th>Index</th><th>Course HCP</th><th>Plays as</th><th>In use</th></tr></thead><tbody id="calcbody">${calcRowsHtml(r)}</tbody></table></div>
+    <div id="calcwarn">${calcWarnHtml(r)}</div>
+    <div class="row" style="margin-top:8px"><button class="b alt" data-act="calchcp" ${ro}>Recalculate all (clears manual overrides)</button></div>
+    <p class="small">Handicaps fill in on their own from each player's Index and these tees. Example: Index 8.0, slope 125, rating 71.8 on a par 72 plays as a 9. Formula: Index × (Slope ÷ 113) + (Rating − Par), times the allowance, rounded once at the end. Leave rating blank to use par. To override one player, type over their number in the HCP column (grid mode).</p>`;
+  const delBtn = `<div class="row" style="margin-top:10px"><button class="b danger" data-act="delround" ${canWrite?"":"disabled"}>${confirmKey==="del:"+r.id?"Tap again to delete this round":"Delete round"}</button></div>`;
+  const modeBar = `<div class="row"><button class="b ${entryMode==="hole"?"":"alt"}" data-act="mode" data-m="hole">Hole by hole</button><button class="b ${entryMode==="grid"?"":"alt"}" data-act="mode" data-m="grid">Full scorecard</button></div>`;
+  if(entryMode === "hole"){
+    return modeBar + `<div class="card" id="holecard">${holeInner(r)}</div>
+      <details class="card" id="setupbox" ${setupOpen?"open":""}><summary><b>Round setup, tees &amp; handicaps</b></summary>${setupInner}${delBtn}</details>
+      ${gamesConfigCard(r)}<div id="results"></div>`;
+  }
+  const html = `${modeBar}<div class="card"><h2>Round</h2>${setupInner}
+    <h3>Scorecard</h3>
+    <div class="scroll grid" id="grid"><table>
+      <thead><tr><th class="sticky">Hole</th>${holes.slice(0,9).map(hdr).join("")}<th class="nine">OUT</th>${holes.slice(9).map(hdr).join("")}<th class="nine">IN</th><th>TOT</th><th>HCP</th><th>NET</th></tr>
+      <tr class="parrow"><th class="sticky">Par</th>${holes.slice(0,9).map(parTh).join("")}<th class="nine" data-parsum="out">${sum(r.pars.slice(0,9))}</th>${holes.slice(9).map(parTh).join("")}<th class="nine" data-parsum="in">${sum(r.pars.slice(9))}</th><th data-parsum="tot">${sum(r.pars)}</th><th></th><th></th></tr></thead>
+      <tbody>${rowsP || `<tr><td colspan="25" class="empty">Pick who played above.</td></tr>`}</tbody>
+    </table></div>
+    <p class="small">Type a score and the cursor jumps to the next hole. Enter also moves on, and Backspace on an empty box goes back. Birdies get a ring, bogeys and doubles change color.</p>
+    ${delBtn}
+  </div>
+  ${gamesConfigCard(r)}${eventsCard(r)}<div id="results"></div>`;
+  setTimeout(()=>{ r.players.forEach(pid=>updateRow(r,pid)); },0);
+  return html;
+}
+
+function updateRow(r,pid){
+  const tr = document.querySelector(`tr[data-row="${pid}"]`); if(!tr) return;
+  const pr = playerRound(r,pid);
+  tr.querySelector('[data-c="out"]').textContent = pr.thru ? pr.out : "";
+  tr.querySelector('[data-c="in"]').textContent = pr.thru ? pr.inn : "";
+  tr.querySelector('[data-c="tot"]').textContent = pr.thru ? pr.gross : "";
+  tr.querySelector('[data-c="net"]').textContent = pr.complete ? pr.net : "";
+  tr.querySelectorAll('input[data-k="score"]').forEach(inp => {
+    const i = +inp.dataset.i, s = num(inp.value), par = r.pars[i];
+    inp.classList.remove("under","bog","dbl");
+    if(s===null) return;
+    if(s < par) inp.classList.add("under"); else if(s === par+1) inp.classList.add("bog"); else if(s >= par+2) inp.classList.add("dbl");
+  });
+}
+
+function renderResults(r){
+  const el = $("#results"); if(!el) return;
+  const st = roundStandings(r), sk = skins(r);
+  const sorted = [...st.rows].sort((a,b)=>{ if(a.complete!==b.complete) return a.complete?-1:1; return (a.net??a.gross)-(b.net??b.gross); });
+  const tbl = `<div class="card"><h2>Round results</h2><div class="scroll"><table><thead><tr><th class="l">Player</th><th>Front</th><th>Back</th><th>Gross</th><th>HCP</th><th>Net</th><th>Net vs par</th><th>Thru</th><th>Pts</th><th>Skins</th></tr></thead><tbody>
+  ${sorted.map(x=>`<tr><td class="l"><b>${nm(x.pid)}</b></td><td>${x.thru?x.out:"–"}</td><td>${x.thru?x.inn:"–"}</td><td>${x.thru?x.gross:"–"}</td><td>${x.hcp}</td><td>${x.complete?x.net:"–"}</td><td>${x.complete?signed(x.netToPar):"–"}</td><td>${x.thru}</td><td>${st.allDone?(st.pts[x.pid]||0):"–"}</td><td>${sk.totals[x.pid]||0}</td></tr>`).join("") || `<tr><td colspan="10" class="empty">No players yet.</td></tr>`}
+  </tbody></table></div>${st.allDone?"":`<p class="small">Points land once everyone has all 18 holes in.</p>`}</div>`;
+  el.innerHTML = tbl + skinsCard(r, sk) + gamesResults(r);
+}
+
+function skinsCard(r, sk){
+  const lines = sk.holes.map(h=>{
+    if(h.status==="won") return `<tr><td>${h.n}</td><td class="l win">${nm(h.winner)}</td><td>${h.worth}${h.worth>1?" (carried)":""}</td><td>${money(h.worth*(r.skinValue||0))}</td></tr>`;
+    if(h.status==="tied") return `<tr><td>${h.n}</td><td class="l">Tied${h.carried?", carries over":", no skin"}</td><td>–</td><td>–</td></tr>`;
+    return `<tr><td>${h.n}</td><td class="l small">Waiting on scores</td><td></td><td></td></tr>`;
+  }).join("");
+  const net = pairwise(sk.totals, r.skinValue||0, r.players); const tot = r.players.map(p=>`<span class="pill">${nm(p)}: ${sk.totals[p]||0} (${money(net[p])})</span>`).join(" ");
+  return `<div class="card"><h2>Skins, ${r.skinMode==="net"?"net":"gross"}</h2><div class="row">${tot}</div>
+  <div class="scroll"><table><thead><tr><th>Hole</th><th class="l">Winner</th><th>Skins</th><th>Per player</th></tr></thead><tbody>${lines}</tbody></table></div>
+  ${sk.deadCarry?`<p class="small">${sk.deadCarry} unclaimed skin(s) carried past hole 18 and are dead. Settle them with a playoff if you're feeling dramatic.</p>`:""}</div>`;
+}
+
+// ---------- live view (read-only) ----------
+const vsPar = v => v===null||v===undefined ? "–" : v===0 ? "E" : signed(v);
+function liveRoundPick(){
+  const list = [...rounds].sort((a,b)=> (b.date||"").localeCompare(a.date||""));
+  if(liveId){ const m = list.find(r=>r.id===liveId); if(m) return m; }
+  const started = r => r.players.some(p => (r.scores?.[p]||[]).some(x=>x!==null&&x!==undefined));
+  const inPlay = r => started(r) && !r.players.every(p => (r.scores?.[p]||[]).filter(x=>x!==null&&x!==undefined).length===18);
+  return list.find(inPlay) || list.find(started) || list[0] || null;
+}
+function liveRows(r){
+  return r.players.map(pid => {
+    const pr = playerRound(r,pid), sc = r.scores?.[pid] || [];
+    let strokes = 0, parThru = 0;
+    sc.forEach((x,i)=>{ if(x!==null && x!==undefined){ strokes += strokesOn(r.hcps?.[pid], r.si[i]); parThru += (r.pars[i]||0); } });
+    const netToPar = pr.thru ? pr.gross - strokes - parThru : null;
+    return { pid, ...pr, netToPar };
+  }).sort((a,b)=> (a.thru===0)-(b.thru===0) || (a.netToPar??999)-(b.netToPar??999) || (a.toPar??999)-(b.toPar??999));
+}
+function liveCard(r){
+  const rows = liveRows(r), sk = skins(r), net = pairwise(sk.totals, r.skinValue||0, r.players);
+  const lead = rows[0] && rows[0].thru ? rows[0].netToPar : null;
+  const cls = (v,par) => v===null||v===undefined ? "" : v<par ? "lv-u" : v===par ? "" : v===par+1 ? "lv-b" : "lv-d";
+  const board = `<div class="scroll"><table><thead><tr><th>#</th><th class="l">Player</th><th>Thru</th><th>Gross</th><th>Par</th><th>Net</th><th>Skins</th><th>$</th></tr></thead><tbody>
+    ${rows.map((x,i)=>`<tr><td>${x.thru?i+1:"–"}</td><td class="l"><b>${nm(x.pid)}</b>${x.thru&&x.netToPar===lead&&rows.length>1?` <span class="pill win">leader</span>`:""}</td><td>${x.complete?"F":x.thru||"–"}</td><td>${x.thru?x.gross:"–"}</td><td>${vsPar(x.toPar)}</td><td><b>${vsPar(x.netToPar)}</b></td><td>${sk.totals[x.pid]||0}</td><td>${money(net[x.pid])}</td></tr>`).join("")}
+    </tbody></table></div><p class="small">Par is your score against par. Net is running: gross minus the strokes you've received on the holes played so far, against par on those holes.</p>`;
+  const H = [...Array(18).keys()];
+  const card = `<div class="scroll"><table class="lv-sc"><thead><tr><th class="l">Hole</th>${H.map(i=>`<th>${i+1}</th>`).join("")}</tr></thead><tbody>
+    <tr><td class="l small">Par</td>${H.map(i=>`<td class="small">${r.pars[i]}</td>`).join("")}</tr>
+    ${r.players.map(pid=>`<tr><td class="l"><b>${nm(pid)}</b></td>${H.map(i=>{ const v = r.scores?.[pid]?.[i]; const has = v!==null&&v!==undefined; return `<td class="${has?cls(v,r.pars[i]):"small"}">${has?v:"·"}</td>`; }).join("")}</tr>`).join("")}
+    </tbody></table></div>`;
+  return `<div class="card"><h2>Leaderboard</h2>${board}</div><div class="card"><h2>Scorecard</h2>${card}</div>${skinsCard(r, sk)}${gamesResults(r)}`;
+}
+function liveView(){
+  if(!rounds.length) return `<div class="card empty">No round in progress. Start one under <b>Rounds</b> and it shows up here for everyone.</div>`;
+  const r = liveRoundPick(); if(!r) return "";
+  const list = [...rounds].sort((a,b)=> (b.date||"").localeCompare(a.date||"")).slice(0,6);
+  const t = lastSync ? new Date(lastSync).toLocaleTimeString([], {hour:"numeric", minute:"2-digit", second:"2-digit"}) : null;
+  const sync = db ? `<span class="pill win">● Live</span> <span class="small">${t?"last update "+t+". ":""}New scores appear on their own, no refresh.</span>` : `<span class="pill">This device only</span> <span class="small">Shared storage isn't reachable here, so nobody else sees these scores.</span>`;
+  const picker = list.length>1 ? `<div class="row">${list.map(x=>`<button class="b alt ${x.id===r.id?"sel":""}" data-act="livepick" data-id="${x.id}">${esc(x.date||"")} ${esc(x.course||"")}</button>`).join("")}</div>` : "";
+  return `<div class="card"><h2>${esc(r.date||"")} · ${esc(r.course||"Course")}</h2><div class="row">${sync}</div>${picker}${canWrite?`<div class="row"><button class="b" data-act="toround" data-id="${r.id}">Enter scores</button></div>`:""}</div>${liveCard(r)}`;
+}
+
+function skinsView(){
+  const s = season().filter(a=>a.skins>0 || a.rounds>0);
+  const sorted = [...s].sort((a,b)=>b.skins-a.skins);
+  const list = [...rounds].sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+  if(!list.length) return `<div class="card empty">No rounds yet, so no skins yet.</div>`;
+  return `<div class="card"><h2>Season skins</h2><div class="scroll"><table><thead><tr><th>#</th><th class="l">Player</th><th>Skins</th><th>Net $</th></tr></thead><tbody>
+  ${sorted.map((a,i)=>`<tr><td>${i+1}</td><td class="l"><b>${nm(a.pid)}</b></td><td>${a.skins}</td><td>${money(a.ledger.skins||0)}</td></tr>`).join("")}
+  </tbody></table></div><p class="small">Each skin is paid by every other player at the skin value, so Net $ is your up or down on skins alone.</p></div>
+  ${list.map(r=>{ const sk=skins(r); return `<div class="card"><h2>${esc(r.date)} · ${esc(r.course||"Course")}</h2>${skinsCard(r,sk).replace(/^<div class="card">/,"<div>")}</div>`; }).join("")}`;
+}
+
+function setupView(){
+  const ro = canWrite ? "" : "disabled";
+  const rows = players.map(p=>`<tr><td class="l"><input type="text" data-k="pname" data-p="${p.id}" value="${esc(p.name)}" style="width:130px" ${ro}></td>
+    <td><input type="number" step="0.1" data-k="pidx" data-p="${p.id}" value="${p.idx ?? ""}" min="-10" max="54" placeholder="Index" style="width:80px" ${ro}>${(p.idx!==undefined && !validIdx(num(p.idx))) ? `<div class="warn">Not a valid Index, retype it</div>` : ""}</td>
+    <td><button class="b alt" data-act="retire" data-p="${p.id}" ${ro}>${p.active===false?"Reactivate":"Retire"}</button></td></tr>`).join("");
+  return `<div class="two"><div class="card"><h2>Players</h2>
+    <p class="sub">Type each player's Handicap Index from their GHIN app. Plus handicaps go in as negatives (+1.2 becomes -1.2). Rounds convert the Index to playing strokes for the tees you set, and each round keeps its own copy, so changing an Index later won't rewrite history.</p>
+    <div class="scroll"><table><thead><tr><th class="l">Name</th><th>Handicap Index</th><th></th></tr></thead><tbody>${rows || `<tr><td colspan="3" class="empty">No players yet.</td></tr>`}</tbody></table></div>
+    <div class="row" style="margin-top:12px"><input type="text" id="newname" placeholder="New player name" ${ro}><input type="number" step="0.1" id="newhcp" placeholder="Index" style="width:80px" ${ro}><button class="b" data-act="addplayer" ${ro}>Add</button></div>
+    <p class="small">Retired players stay in past rounds and standings but drop out of new rounds.</p></div>
+  <div class="card"><h2>League rules</h2>
+    <div class="row"><label>Points for 1st, 2nd, 3rd... (comma separated) <input type="text" id="ptsin" value="${esc(settings.points.join(","))}" ${ro}></label></div>
+    <div class="row"><label>Default skin value $ <input type="number" step="0.5" min="0" id="skinval" value="${settings.skinValue}" style="width:80px" ${ro}></label>
+    <label>Default skins on <select id="skinmode" ${ro}><option value="net" ${settings.skinMode==="net"?"selected":""}>Net</option><option value="gross" ${settings.skinMode==="gross"?"selected":""}>Gross</option></select></label>
+    <label><input type="checkbox" id="carry" ${settings.carry?"checked":""} ${ro}> Carryovers by default</label></div>
+    <div class="row"><button class="b" data-act="saverules" ${ro}>Save rules</button></div>
+    <p class="small">Rules only affect new rounds for skin settings. Points apply to the whole season. Ties on net share the higher placing's points.</p></div></div>`;
+}
+
+// ---------- events ----------
+const view = $("#view");
+document.addEventListener("click", async e => {
+  const t = e.target.closest("[data-act]"); if(!t) return;
+  const act = t.dataset.act;
+  if(act==="tab"){ tab = t.dataset.k; confirmKey=null; render(); return; }
+  if(act==="livepick"){ liveId = t.dataset.id; render(); return; }
+  if(act==="toround"){ activeRound = t.dataset.id; tab = "rounds"; const pr = rounds.find(x=>x.id===activeRound); curHole = pr ? firstOpenHole(pr) : 0; render(); return; }
+  if(act==="pick"){ activeRound = t.dataset.id; confirmKey=null; const pr = rounds.find(x=>x.id===activeRound); curHole = pr ? firstOpenHole(pr) : 0; render(); return; }
+  if(!canWrite && !["tab","pick","mode","holenav"].includes(act)) return;
+  const rr = rounds.find(x=>x.id===activeRound);
+  if(act==="mode"){ entryMode = t.dataset.m; if(rr && entryMode==="hole") curHole = firstOpenHole(rr); render(); return; }
+  if(act==="holenav"){
+    if(!rr) return; clearTimeout(advTimer); advTimer = null; advFor = -1;
+    curHole = t.dataset.i!==undefined ? +t.dataset.i : Math.min(17, Math.max(0, curHole + (+t.dataset.d))); refreshHole(rr); return;
+  }
+  if(act==="step" || act==="setscore"){
+    if(!rr) return; const pid = t.dataset.p, i = +t.dataset.i;
+    const pending = (advFor===i && advTimer), wasDone = holeDone(rr,i);
+    clearTimeout(advTimer); advTimer = null; advFor = -1;
+    rr.scores ||= {}; const arr = (rr.scores[pid] ||= Array(18).fill(null)); let v = arr[i];
+    if(act==="setscore"){ const n = +t.dataset.v; v = (v===n) ? null : n; }
+    else if(v===null || v===undefined) v = rr.pars[i];
+    else v += +t.dataset.d;
+    if(v!==null) v = Math.min(20, Math.max(1, v));
+    arr[i] = v; refreshHole(rr); queueSave(rr);
+    if(autoAdv && entryMode==="hole" && i===curHole && holeDone(rr,i) && (!wasDone || pending)) scheduleAdvance(rr,i);
+    return;
+  }
+  if(act==="calchcp"){
+    if(!rr) return; rr.manual = {};
+    const bad = teesStatus(rr); if(bad.length){ toast(bad[0]); return; }
+    autoApply(rr); queueSave(rr); render();
+    const miss = calcHandicaps(rr).filter(x=>x.pl===undefined).length;
+    toast(miss ? "Recalculated. "+miss+" player(s) have no valid Index." : "Handicaps recalculated"); return;
+  }
+  if(act==="savecourse"){
+    if(!rr) return; const name = (rr.course||"").trim(); if(!name){ toast("Type a course name first"); return; }
+    settings.courses ||= []; const entry = { name, slope:num(rr.slope)||113, rating:num(rr.rating), pars:[...rr.pars], si:[...rr.si] };
+    const at = settings.courses.findIndex(c => c.name.toLowerCase()===name.toLowerCase());
+    if(at>=0) settings.courses[at] = entry; else settings.courses.push(entry);
+    await saveSettings(); toast("Course saved"); render(); return;
+  }
+  if(act==="newround"){
+    const act_ = players.filter(p=>p.active!==false);
+    const r = { id:uid("r"), date:today(), course:"", pars:[...DEF_PAR], si:[...DEF_SI], players:act_.map(p=>p.id),
+      hcps:Object.fromEntries(act_.map(p=>[p.id, cleanHcp(p.hcp)])), slope:113, rating:null, allow:100, lowMan:false, scores:{}, skinValue:settings.skinValue, skinMode:settings.skinMode, carry:settings.carry };
+    autoApply(r); rounds.push(r); activeRound = r.id; curHole = 0; setupOpen = true; queueSave(r); render(); return;
+  }
+  if(act==="toggleplayer"){
+    const r = rounds.find(x=>x.id===activeRound); if(!r) return; const pid = t.dataset.p;
+    if(r.players.includes(pid)) r.players = r.players.filter(x=>x!==pid);
+    else { r.players.push(pid); r.hcps ||= {}; if(r.hcps[pid]===undefined) r.hcps[pid] = cleanHcp(pById(pid)?.hcp); }
+    autoApply(r);
+    queueSave(r); render(); return;
+  }
+  if(act==="delround"){
+    if(confirmKey !== "del:"+activeRound){ confirmKey = "del:"+activeRound; render(); return; }
+    const id = activeRound; confirmKey=null; await deleteRound(id); activeRound=null; render(); return;
+  }
+  if(act==="addplayer"){
+    const name = $("#newname").value.trim(); if(!name){ toast("Give the player a name"); return; }
+    const ix = num($("#newhcp").value);
+    if(ix!==null && !validIdx(ix)){ toast("Handicap Index must be between -10 and 54"); return; }
+    players.push({ id:uid("p"), name, ...(ix===null ? {} : {idx:ix}), hcp:Math.round(ix||0), active:true });
+    await savePlayers(); render(); return;
+  }
+  if(act==="retire"){
+    const p = pById(t.dataset.p); if(!p) return; p.active = (p.active===false); await savePlayers(); render(); return;
+  }
+  if(act==="saverules"){
+    const pts = $("#ptsin").value.split(",").map(x=>parseFloat(x.trim())).filter(x=>!isNaN(x));
+    if(!pts.length){ toast("Enter at least one point value"); return; }
+    settings = { ...settings, points:pts, skinValue:num($("#skinval").value)||0, skinMode:$("#skinmode").value, carry:$("#carry").checked };
+    await saveSettings(); toast("Rules saved"); render(); return;
+  }
+});
+
+view.addEventListener("input", e => {
+  const t = e.target; const k = t.dataset.k; if(!k || !canWrite) return;
+  const r = rounds.find(x=>x.id===activeRound);
+  if(k==="score" && r){
+    const pid = t.dataset.p, i = +t.dataset.i;
+    const clean = t.value.replace(/\D/g,"").slice(0,2); if(clean !== t.value) t.value = clean;
+    let v = clean === "" ? null : parseInt(clean,10);
+    if(v !== null && (v < 1 || v > 20)){ v = null; t.value = ""; toast("Scores run from 1 to 20"); }
+    r.scores ||= {}; r.scores[pid] ||= Array(18).fill(null); r.scores[pid][i] = v;
+    updateRow(r,pid); renderResults(r); queueSave(r);
+    if(v !== null) gridAdvance(t, v);
+  }
+  else if(k==="hcp" && r){
+    const v = Math.round(num(t.value)||0);
+    if(v < -10 || v > 100){ toast("Handicap should be between -10 and 100"); return; }
+    (r.manual ||= {})[t.dataset.p] = true; (r.hcps ||= {})[t.dataset.p] = v;
+    updateRow(r,t.dataset.p); updateCalc(r); renderResults(r); queueSave(r);
+  }
+  else if((k==="pars"||k==="si") && r){
+    const v = Math.round(num(t.value)||0);
+    if((k==="pars" && (v<3||v>6)) || (k==="si" && (v<1||v>18))) return;
+    r[k][+t.dataset.i] = v; updateParCells(r); syncParInputs(r,t);
+    r.players.forEach(p=>updateRow(r,p)); renderResults(r); queueSave(r);
+  }
+  else if(k==="date" && r){ r.date = t.value; queueSave(r); }
+  else if(k==="course" && r){ r.course = t.value; queueSave(r); }
+  else if(k==="skinValue" && r){ r.skinValue = num(t.value)||0; renderResults(r); queueSave(r); }
+  else if((k==="slope"||k==="rating"||k==="allow") && r){ r[k] = num(t.value); autoApply(r); syncHcpUi(r); queueSave(r); }
+});
+view.addEventListener("change", async e => {
+  const t = e.target; const k = t.dataset.k; if(!k || !canWrite) return;
+  const r = rounds.find(x=>x.id===activeRound);
+  if(k==="skinMode" && r){ r.skinMode = t.value; renderResults(r); queueSave(r); }
+  else if(k==="carry" && r){ r.carry = t.checked; renderResults(r); queueSave(r); }
+  else if(k==="lowman" && r){ r.lowMan = t.checked; autoApply(r); syncHcpUi(r); queueSave(r); }
+  else if(k==="autoadv"){ autoAdv = t.checked; try{ localStorage.setItem("golf-autoadv", autoAdv ? "1" : "0"); }catch(e){} }
+  else if(k==="libcourse" && r){
+    const c = libFind(t.value); if(!c){ r.libId = ""; r.libTee = ""; queueSave(r); render(); return; }
+    r.libId = c.id; r.libTee = ""; r.course = c.n;
+    if(c.p){ r.pars = [...c.p]; r.si = [...c.s]; r.slope = null; r.rating = null; autoApply(r); toast(c.n+" loaded. Pick a tee."); }
+    else toast(c.n+": no scorecard on file, enter pars, stroke index, slope and rating by hand.");
+    queueSave(r); render();
+  }
+  else if(k==="libtee" && r){
+    const c = r.libId ? libFind(r.libId) : null; const tt = c && c.t && t.value!=="" ? c.t[+t.value] : null;
+    if(!tt){ r.libTee = ""; queueSave(r); render(); return; }
+    r.libTee = t.value; r.slope = tt[2]; r.rating = tt[1]; autoApply(r); queueSave(r); render();
+  }
+  else if(k==="courseload" && r){
+    const c = (settings.courses||[]).find(x=>x.name===t.value); if(!c) return;
+    r.course = c.name; r.pars = [...c.pars]; r.si = [...c.si]; r.slope = c.slope; r.rating = c.rating; autoApply(r); queueSave(r); render();
+  }
+  else if((k==="pars"||k==="si") && r && entryMode==="hole"){ refreshHole(r); }
+  else if(k==="gon" && r){ gset(r,t.dataset.g).on = t.checked; queueSave(r); render(); }
+  else if(k==="gval" && r){ gset(r,t.dataset.g).val = Math.max(0,num(t.value)||0); renderResults(r); queueSave(r); }
+  else if(k==="gtable" && r){ gset(r,"rank").table = t.value; renderResults(r); queueSave(r); }
+  else if(k==="parrule" && r){ gset(r,"greenie").parRule = t.checked; renderResults(r); queueSave(r); }
+  else if(k==="umb" && r){ gset(r,"scotch").umb = t.checked; renderResults(r); queueSave(r); }
+  else if(k==="gmode" && r){ r.gmode = t.value; renderResults(r); queueSave(r); }
+  else if(k==="team" && r){ r.teams = effTeams(r); r.teams[t.dataset.p] = t.value; renderResults(r); queueSave(r); }
+  else if(k==="ev_greenie" && r){ (r.ev ||= {}).greenie ||= {}; r.ev.greenie[t.dataset.i] = t.value; renderResults(r); queueSave(r); }
+  else if(k==="ev_chk" && r){ r.ev ||= {}; const ty = t.dataset.t, pid = t.dataset.p, i = +t.dataset.i; r.ev[ty] ||= {}; const arr = (r.ev[ty][pid] ||= []); const at = arr.indexOf(i); if(t.checked && at<0) arr.push(i); if(!t.checked && at>=0) arr.splice(at,1); renderResults(r); queueSave(r); }
+  else if(k==="ev_bbb" && r){ (r.ev ||= {}).bbb ||= {}; (r.ev.bbb[t.dataset.i] ||= {})[t.dataset.f] = t.value; renderResults(r); queueSave(r); }
+  else if(k==="ev_prox" && r){ (r.ev ||= {}).prox ||= {}; r.ev.prox[t.dataset.i] = t.value; renderResults(r); queueSave(r); }
+  else if(k==="pname"){ const p = pById(t.dataset.p); if(p && t.value.trim()){ p.name = t.value.trim(); await savePlayers(); } }
+  else if(k==="pidx"){ const p = pById(t.dataset.p); if(p){ const v = num(t.value);
+    if(v!==null && !validIdx(v)){ toast("Handicap Index must be between -10 and 54"); t.value = p.idx ?? ""; return; }
+    if(v===null) delete p.idx; else { p.idx = v; p.hcp = Math.round(v); } await savePlayers(); } }
+});
+view.addEventListener("toggle", e => { if(!e.target) return; if(e.target.id==="setupbox") setupOpen = e.target.open; if(e.target.id==="cardbox") cardOpen = e.target.open; }, true);
+view.addEventListener("focusout", () => { setTimeout(()=>{ if(pendingRender && !isTyping(document.activeElement)){ pendingRender = false; render(); } }, 150); });
+
+// ---------- boot ----------
+view.addEventListener("keydown", e => {
+  const t = e.target; if(!t || !t.dataset || t.dataset.k !== "score") return;
+  if(e.key === "Enter"){ e.preventDefault(); clearTimeout(gridTimer); const n = nextScoreCell(t); if(n){ n.focus(); if(n.select) n.select(); } }
+  else if(e.key === "Backspace" && t.value === ""){ const pv = prevScoreCell(t); if(pv){ e.preventDefault(); clearTimeout(gridTimer); pv.focus(); if(pv.select) pv.select(); } }
+});
+render();
+(async () => {
+  const cache = lsRead();
+  let why = "";
+  try{
+    const c = window.claude;
+    if(!c) why = "no Claude runtime in this view";
+    else { db = await c.use("db"); if(!db) why = "storage isn't available to this view"; }
+  }catch(e){ db = null; why = "storage failed to start" + ((e && (e.code||e.message)) ? " ("+(e.code||e.message)+")" : ""); }
+  if(db){ try{ const user = await window.claude.use("user"); if(user){ const w = user.can("data.write"); if(w === false) canWrite = false; } }catch(e){} }
+  storageWhy = why; booting = false;
+  if(!db){
+    if(cache){ players = cache.players || []; settings = { ...settings, ...(cache.settings||{}) }; rounds = cache.rounds || []; }
+    loaded = { players:true, settings:true, rounds:true };
+    stat("This device only", true);
+    render(); return;
+  }
+  stat("Shared storage connected ✓");
+  const has = { players:false, settings:false, rounds:false };
+  let seeded = false;
+  const allLoaded = () => loaded.players && loaded.settings && loaded.rounds;
+  function seed(){
+    if(seeded || !allLoaded()) return; seeded = true;
+    if(!cache) return;
+    let moved = false;
+    if(!has.players && cache.players && cache.players.length){ players = clone(cache.players); savePlayers(); moved = true; }
+    if(!has.settings && cache.settings && Object.keys(cache.settings).length){ settings = { ...settings, ...clone(cache.settings) }; saveSettings(); }
+    if(!rounds.length && cache.rounds && cache.rounds.length){ rounds = clone(cache.rounds); rounds.forEach(r => queueSave(r)); moved = true; }
+    if(moved) toast("Moved what was saved on this device into shared storage");
+  }
+  const mirror = () => { if(allLoaded()) lsWrite(); };
+  const err = e => { stat("Sync problem ("+(e && (e.code||"error"))+")", true); toast("Sync problem: "+(e && (e.message||e.code))); };
+  db.doc("league/players").onSnapshot(s => { loaded.players = true; has.players = s.exists; if(s.exists) players = clone(s.data().list || []); seed(); mirror(); safeRender(); }, err);
+  db.doc("league/settings").onSnapshot(s => { loaded.settings = true; has.settings = s.exists; if(s.exists) settings = { ...settings, ...clone(s.data()) }; seed(); mirror(); safeRender(); }, err);
+  db.collection("rounds").onSnapshot(s => {
+    loaded.rounds = true;
+    const incoming = {}; s.docs.forEach(d => incoming[d.id] = clone(d.data()));
+    const next = [];
+    Object.keys(incoming).forEach(id => { if(dirty[id]) next.push(rounds.find(r=>r.id===id) || incoming[id]); else next.push(incoming[id]); });
+    rounds.forEach(r => { if(dirty[r.id] && !incoming[r.id]) next.push(r); });
+    rounds = next; lastSync = Date.now(); seed(); mirror(); safeRender();
+  }, err);
+})();
+</script>
+</body>
+</html>
+
+</body></html>
